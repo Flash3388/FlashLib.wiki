@@ -4,5 +4,5 @@
   - [Dynamic Vision System](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System)
   - [Flashboard](https://github.com/Flash3388/FlashLib/wiki/Flashboard)
   - [Hardware Abstraction Layer](https://github.com/Flash3388/FlashLib/wiki/Hardware-Abstraction-Layer)
-- [Releases]
-  - [1.0.0]()
+- Releases
+  - [1.0.0](https://github.com/Flash3388/FlashLib/wiki/Relase-1.0.0)
