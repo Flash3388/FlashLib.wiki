@@ -33,5 +33,5 @@ FlashLib provides several main features that make up its core, and several utili
 - Constants Handling: The ConstantsHandler provides a simple way of saving and accessing data.
 
 ### In Development
-- HAL: The FlashLib Hardware Abstraction Layer provides abstract control of IO for several platform, thus allowing easy development for multiple robotic platforms. Current platforms in development are BeagleBone Black and Raspberry PI.
+- HAL: The FlashLib Hardware Abstraction Layer provides abstract control of IO for several platforms, thus allowing easy development for multiple robotic platforms. Current platforms in development are BeagleBone Black and Raspberry PI.
 - Robot Control Station: A software for remote control of robots. Allows use of Human Interface Devices and operations tracking.
