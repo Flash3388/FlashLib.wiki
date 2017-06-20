@@ -8,4 +8,6 @@ The scheduling system bases its operation on dividing the robot into different s
 Each System can have one Action running on it at any given time. That Action is resposible for executing programmed control algorithms for that System. The Actions are executed by the Scheduler:
 ![Scheduling System](https://i.imgur.com/Dq3qRNI.png)
 
-The Scheduler's main job is to execute Actions. When an Action is started, it is registred into the Scheduler. The Scheduler checks if the System it uses, has another Action in execution. If it does, that Action is interrupted. Regardless, the new Action starts running.
+The Scheduler's main job is to execute Actions. When an Action is started, it is registred into the Scheduler. The Scheduler checks if the System it uses has another Action in execution, and if it does that Action is interrupted. Regardless, the new Action starts running.
+
+For safety reasons, the Scheduler can be easily disabled. When the robot enters Disabled mode in the control loop, the Scheduler is disabled as well and all Actions are removed, preventing execution of algorithms on Systems.
