@@ -1,6 +1,5 @@
 # Welcome to the FlashLib wiki!
-In this wiki we will be reviewing the FlashLib library - its features and functionalities, and learn about robot development.
-We will talk about the uses of FlashLib, about advanteges and disadvanteges. We will explain simple advanced topics in robotics. And most of all, we will have a lot of fun!
+In this wiki we will be reviewing the FlashLib library - its features and functionalities, advanteges and disadvanteges;  and learn about robot development.
 
 - [Introduction](#introduction)
 - [Features](#features)
