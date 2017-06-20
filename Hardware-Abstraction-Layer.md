@@ -22,12 +22,12 @@ Since there are a lot of platforms available on the market, we will provide impl
 ![BBB](http://beagleboard.org/static/images/black_hardware_details.png)
 
 
-Developed by BeagleBoard.org, BeagleBone Black is a cheap robotics platform. It has a 1 GHz ARM processor which runs a Linux-based OS and two 200 MHz Programmable Real-Time Units (PRUs). There are 128 pin headers available with variying features, including: SPI, I2C, UART, ADC, etc.
+Developed by BeagleBoard.org, BeagleBone Black is a cheap robotics platform. It has a 1 GHz ARM processor which runs a Linux-based OS, two 200 MHz Programmable Real-Time Units (PRUs), 512MB of DD3 RAM and 128 pin headers available with variying features, including: SPI, I2C, UART, ADC, etc.
 
 What makes the BeagleBone Black such a great platform is its PRUs. While the main processor runs the main robot code, 
-we can use the PRUs to perform real-time operations. Examples for such operations include IO, real-time responses and more.
+we can use the PRUs to perform real-time operations. Examples for such operations include real-time IO, real-time event responses, real-time calculations and more.
 
-The Hardware Abstraction Layer relays heavily on the PRUs. An IO manager runs on a PRU and is responsible for reading or writing data through the pin headers, while the main processor runs the logic using that IO data.
+The Hardware Abstraction Layer relays heavily on the PRUs. An IO manager runs on a PRU and is responsible for handling IO with the hardware, while the main processor runs the logic using that IO data:
 
 ![BBB-HAL](https://i.imgur.com/P9FBY3e.png)
 
