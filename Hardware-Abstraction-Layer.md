@@ -14,7 +14,7 @@ motion algorithms, control loops, etc.
 
 The Hardware Abstraction Layer (HAL) is a method to allow simple use with multiple platforms. We aim to provide a general layer with easy interfacing and several platform specific implementations. Meaning that it is possible to create your own platform implementation to other platforms.
 
-## Platform
+## Platforms
 
 Since there are a lot of platforms available on the market, we will provide implementations for only several platforms.
 
