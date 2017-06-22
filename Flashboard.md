@@ -101,3 +101,13 @@ The currently avaliable properties used by flashboard are:
 - cam.port.remote: Remote port for camera robot communications. Default is 5803.
 
 Those properties are saved under "data/dash.xml".
+
+### Emergency Stop
+
+The emergency stop function allows disabling of robot functions in the press of a button. The specifics of such disabling are different for roboRIO and other platforms, but result in the same thing. When initialized, FlashLib automatically allows the Flashboard to use said function.
+
+Not activated:
+![ESTOP-Off](http://i.imgur.com/Ii2TnKa.png)
+
+Activated:
+![ESTOP-On](http://i.imgur.com/YSDA6eT.png)
