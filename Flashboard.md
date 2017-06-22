@@ -29,4 +29,75 @@ Flashboard is a dashboard for robot operators. It includes a dynamic control cre
     4. Tools: Work In Progress...
     5. Help:
        1. Show Properties: Opens a properties editor and creator windows.
-     
+
+### Vision
+
+View Mode in Post-Processing:
+![Vision-PP](http://i.imgur.com/6q8ZNS5.png)
+
+The line indicates the center of the frame. The dot indicates the analysis center.
+
+View Mode in Threshold:
+![Vision-BI](http://i.imgur.com/aJQnT6w.png)
+
+### Loading Window
+
+![Load Window](http://i.imgur.com/ZmzYIBg.png)
+
+The loading window shows existing files in "data/saves" folder and allows to select a vision parameters file from them to load.
+It is possible to manually enter an absolute file path to the path field, but it is not recommanded.
+
+### Save Window
+
+![Save Window](http://i.imgur.com/JIxHCtw.png)
+
+The saving window saves vision parameters into the "data/saves" folder. The current parameter is the one to be saved.
+You can select existing files to override, or change the name of the current file in the path field.
+It is possible to manually enter an absolute file path to the path field, but it is not recommanded.
+
+### Log Window
+
+![Log Window](http://i.imgur.com/PHwlGad.png)
+
+The log window contains data for each log-type sendable. Data is received from the moment of attaching the SendableLog object to the Flashboard. Each different log has a tab of its own. FlashLib adds the default log as a SendableLog to Flashboard by default.
+
+### Motor Tester Window
+
+![Motor Tester Window](http://i.imgur.com/HC3NnHt.png)
+
+The motor tester window can show data from multiple Tester objects. It is necessarty to select the tester to show from the ComboBox. Once one is selected, its motor data will immediately be shown in the table bellow. Data is updated in real time.
+
+There are 4 columns:
+- Name: the name assigned to the motor for identification
+- BrakeMode: indicates whether the motor is in brake mode or coast mode. True for brake mode, false for coast mode.
+- Speed: indicates the current speed value of the motor. Usually the value is a Percent VBus data, that depends on what
+the "get" method of the FlashSpeedController returns.
+- Voltage: indicates the current voltage drop of the motor. Requires the existance of a voltage source.
+- Current: indicates the current consumption of the motor. Requires the existance of a current source.
+
+### PDP Window
+
+![PDP Window](http://i.imgur.com/MbUpKxc.png)
+
+The PDP window can show data from multiple PDPs. It is necessarty to select the PDP to show from the ComboBox. Once one is selected, data about it is shown. PDP data includes total current, voltage, tempature and current of each channel. Data is updated in real time. When using roboRIO platforms, PDP 0 is loaded by default.
+
+### Properties Window
+
+![Props Window](http://i.imgur.com/bSjeKRu.png)
+
+There are two properties windows which allow to edit Flashboard properties:
+- Edit Properties: Allows to edit the values of the existing properties.
+- Create Properties: Allows to create new properties.
+
+The currently avaliable properties used by flashboard are:
+- vision.default: File of the default vision parameters to load when Flashboard runs. File must be an XML file in "data/saves".
+- host.robot: Host name for the robot to connect to. For example: roborio-3388-frc.local.
+- comm.protocol: Communication protocol with the robot:
+   - tcp: TCP protocol
+   - udp: UDP protocol
+- comm.port.local: Local port for standard robot communications. Default is 5800.
+- comm.port.remote: Remote port for standard robot communications. Default is 5801.
+- cam.port.local: Local port for camera robot communications. Default is 5802.
+- cam.port.remote: Remote port for camera robot communications. Default is 5803.
+
+Those properties are saved under "data/dash.xml".
