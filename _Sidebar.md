@@ -5,4 +5,5 @@
   - [Dynamic Vision System](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System)
   - [Flashboard](https://github.com/Flash3388/FlashLib/wiki/Flashboard)
   - [Hardware Abstraction Layer](https://github.com/Flash3388/FlashLib/wiki/Hardware-Abstraction-Layer)
+  - [WPILib Integration](https://github.com/Flash3388/FlashLib/wiki/WPILib-Integration)
 - [Release 1.0.0](https://github.com/Flash3388/FlashLib/wiki/Relase-1.0.0)
