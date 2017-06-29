@@ -20,6 +20,8 @@ A label for double data. Uses a double data source and automatically updates the
 
 A label for string data. Uses a string data source and automatically updates the data on the flashboard. Useful for indicating string-based modes and statuses.
 
+![StrProp](http://i.imgur.com/dI176He.png)
+
 ## User Input
 
 There are several different types of user inputs. Most provide input for similar data, but with a different input interface.
@@ -33,6 +35,8 @@ A button for executing Actions. When pressed, all attached Actions begin executi
 ### DashboardChooser
 
 A combo box. Allows selection of a single option out of several. Useful for autonomous selection.
+
+![Chooser](http://i.imgur.com/Y5vWiAH.png)
 
 ### DashboardCamViewSelector
 
@@ -49,6 +53,8 @@ An input field for string, boolean or double values. Interfaces directly with th
 ### DashboardSlider
 
 An input slider for double values. Limits the data between a specific range. Interfaces directly with the ConstantsHandler and allows only a single type of data. Updated from both the Flashboard and the robot, in case the value was changed. Useful for filters and limited parameters.
+
+![Slider](http://i.imgur.com/sXl7KKM.png)
 
 ## Special Controls
 
