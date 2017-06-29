@@ -47,7 +47,7 @@ View Mode in Threshold:
 The loading window shows existing files in "data/saves" folder and allows to select a vision parameters file from them to load.
 It is possible to manually enter an absolute file path to the path field, but it is not recommanded.
 
-### Save Window
+### Saving Window
 
 ![Save Window](http://i.imgur.com/JIxHCtw.png)
 
