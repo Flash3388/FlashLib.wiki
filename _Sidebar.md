@@ -6,5 +6,5 @@
   - [Flashboard](https://github.com/Flash3388/FlashLib/wiki/Flashboard)
     - [Controls](https://github.com/Flash3388/FlashLib/wiki/Flashboard-Controls)
   - [Hardware Abstraction Layer](https://github.com/Flash3388/FlashLib/wiki/Hardware-Abstraction-Layer)
-  - [WPILib Integration](https://github.com/Flash3388/FlashLib/wiki/WPILib-Integration)
+  - [FlashLib in FRC](https://github.com/Flash3388/FlashLib/wiki/FlashLib-in-FRC)
 - [Release 1.0.0](https://github.com/Flash3388/FlashLib/wiki/Relase-1.0.0)
