@@ -1,5 +1,8 @@
 From the start, FlashLib was meant to support FRC teams, but was never intended to replace WPILib. We wanted to provided an extended and more enhanced support and development enviornment allowing users to easily create advanced algorithms and robots.
 
+FlashLib was built with the concept of abstraction, allowing user to use it anywhere including in FRC. We already provided
+implementations of the library for FRC, but it is still possible to provide custom implementations. 
+
 ## WPILib Integration
 
 To allow teams to use both WPILib and FlashLib, we designed the library to function in individual parts, so that it is possible to use only a part of FlashLib. That means that systems provided by both libraries won't intersect, but rather allow users to choose which of the two they wish to use.
@@ -12,7 +15,7 @@ There are 2 basic types of initializations of FlashLib for FRC:
 
 ### IO
 
-FlashLib does not provide any input-output capabilities with electronic components for the RoboRIO, meaning it is still necessary to use WPILib. However, to allow integration with motion algorithms and systems in FlashLib, speed controller wrappers are available. Use those wrapper if you wish to take advantage of built-in algorithms and systems.
+FlashLib does not provide any input-output capabilities with electronic components for the RoboRIO, meaning it is still necessary to use WPILib. However, to allow integration with motion algorithms and systems in FlashLib, wrappers are available. Use those wrapper if you wish to take advantage of built-in algorithms and systems.
 
 ### Dashboard
 
