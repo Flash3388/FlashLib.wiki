@@ -7,5 +7,6 @@
     - [Controls](https://github.com/Flash3388/FlashLib/wiki/Flashboard-Controls)
   - [Hardware Abstraction Layer](https://github.com/Flash3388/FlashLib/wiki/Hardware-Abstraction-Layer)
   - [Utilities Package](https://github.com/Flash3388/FlashLib/wiki/Utilities-Package)
+  - [Math Package](https://github.com/Flash3388/FlashLib/wiki/Math-Package)
   - [FlashLib in FRC](https://github.com/Flash3388/FlashLib/wiki/FlashLib-in-FRC)
 - [Release 1.0.0](https://github.com/Flash3388/FlashLib/wiki/Relase-1.0.0)
