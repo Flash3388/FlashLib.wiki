@@ -1,6 +1,6 @@
-From the start, FlashLib was meant to support FRC teams, but was never intended to replace WPILib. Because of that, it was necessary to allow integration between FlashLib and WPILib. We will review the usage of both here.
+From the start, FlashLib was meant to support FRC teams, but was never intended to replace WPILib. We wanted to provided an extended and more enhanced support and development enviornment allowing users to easily create advanced algorithms and robots.
 
-## Overview
+## WPILib Integration
 
 To allow teams to use both WPILib and FlashLib, we designed the library to function in individual parts, so that it is possible to use only a part of FlashLib. That means that systems provided by both libraries won't intersect, but rather allow users to choose which of the two they wish to use.
 
