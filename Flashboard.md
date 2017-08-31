@@ -20,12 +20,14 @@ Flashboard is a dashboard for robot operators. It includes a dynamic control cre
 11. Toolbar:
     1. File: Currently empty.
     2. Vision: Controlling vision. 
-       1. Load Parameters: Opens a loading window for vision parameters in "data/saves" folder.
-       2. Save Parameters: Opens a saving window for vision parameters to "data/saves" folder.
+       1. Load Parameters: Opens a loading window for vision parameters.
+       2. Save Parameters: Opens a saving window for vision parameters.
+       3. Show Vision Editor: Opens the Vision Editor Window.
     3. Monitoring: Tracking data from the robot.
-       1. Show Log: Opens a remote logs window. 
-       2. Show Motor Tester: Opens a motor data tracking window.
-       3. Show PDP: Opens a PDP data tracking window.
+       1. Show Log: Opens the remote logs window. 
+       2. Show Motor Tester: Opens the motor data tracking window.
+       3. Show PDP: Opens the PDP data tracking window.
+       4. Show PID Tuner: Opens the PID tuner window.
     4. Tools: Work In Progress...
     5. Help:
        1. Show Properties: Opens a properties editor and creator windows.
@@ -55,6 +57,14 @@ The saving window saves vision parameters into the "data/saves" folder. The curr
 You can select existing files to override, or change the name of the current file in the path field.
 It is possible to manually enter an absolute file path to the path field, but it is not recommanded.
 
+### Vision Editor Window
+
+![Vision Editor Window](http://i.imgur.com/nJvkxbm.png)
+
+The Vision Editor window allows editing filters of a vision processing object loaded by Flashboard. This includes adding/removing filters, changing filters locations and changing values of their parameters.
+
+To use the editor window, it is required to be connected to a robot.
+
 ### Log Window
 
 ![Log Window](http://i.imgur.com/PHwlGad.png)
@@ -81,6 +91,17 @@ the "get" method of the FlashSpeedController returns.
 
 The PDP window can show data from multiple PDPs. It is necessarty to select the PDP to show from the ComboBox. Once one is selected, data about it is shown. PDP data includes total current, voltage, tempature and current of each channel. Data is updated in real time. When using roboRIO platforms, PDP 0 is loaded by default.
 
+### PID Tuner Window
+
+![PID Tuner Window](http://i.imgur.com/CMqGtlb.png)
+
+The PID Tuner window also users to track real-time PID control data. It shows a graph of the current process variable 
+and allows changing the PID setpoint, P constant, I constant, D constant and F constant while running. In addition, it 
+provides an ability to tune the PID feeds according to a desired tunning type. It is possible to create several PID tuners
+on a robot and attach them to the Flashboard.
+
+When using PID loops, it is recommanded to use the PID tuner provided to appropriatlly tune the loop for maximal performance.
+
 ### Properties Window
 
 ![Props Window](http://i.imgur.com/bSjeKRu.png)
@@ -90,8 +111,9 @@ There are two properties windows which allow to edit Flashboard properties:
 - Create Properties: Allows to create new properties.
 
 The currently avaliable properties used by flashboard are:
-- vision.default: File of the default vision parameters to load when Flashboard runs. File must be an XML file in "data/saves".
-- host.robot: Host name for the robot to connect to. For example: roborio-3388-frc.local.
+- vision.default: Name of a vision processing object to be set for use by default. must be in the saves folder `data/saves`. 
+- host.robot: Hostname for the standard Flashboard communications to connect to. For example: roborio-3388-frc.local.
+- host.cam: Hostname for the Flashboard camera communications to connect to. For example: roborio-3388-frc.local.
 - comm.protocol: Communication protocol with the robot:
    - tcp: TCP protocol
    - udp: UDP protocol
