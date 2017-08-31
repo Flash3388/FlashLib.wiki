@@ -18,5 +18,7 @@
     - [Mat](https://github.com/Flash3388/FlashLib/wiki/Math-Package#mat)
     - [Interpolation](https://github.com/Flash3388/FlashLib/wiki/Math-Package#interpolation)
   - [FlashLib in FRC](https://github.com/Flash3388/FlashLib/wiki/FlashLib-in-FRC)
+    - [WPILib Integration](https://github.com/Flash3388/FlashLib/wiki/FlashLib-in-FRC#wpilib-integration)
+    - [Using FlashLib with FRC Java Project](https://github.com/Flash3388/FlashLib/wiki/FlashLib-in-FRC#using-flashlib-with-frc-java-project)
 - [Release 1.0.0](https://github.com/Flash3388/FlashLib/wiki/Relase-1.0.0)
 - [Release 1.0.1](https://github.com/Flash3388/FlashLib/wiki/Release-1.0.1)
