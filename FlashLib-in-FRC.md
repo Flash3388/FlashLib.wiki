@@ -27,7 +27,7 @@ While FlashLib provides the Communication Management System, WPILib has its Netw
 
 ### Scheduler
 
-When initializing FlashLib, it is possible to decide whether to use the Scheduling system. Since systems from both libraries provide similar service, choosing which is based on comfort and performance. Although it is possible to convert between `Action` and `Command`, convering between `SubSystem` in FlashLib and `Subsystem` in WPILib cannot be done. Using both `Scheduler`s is not a advisable and you should choose which is better for you before starting to write your program.
+When initializing FlashLib, it is possible to decide whether to use the Scheduling system. Since systems from both libraries provide similar service, choosing which is based on comfort and performance. Although it is possible to convert between `Action` and `Command`, convering between `Subsystem` in FlashLib and `Subsystem` in WPILib cannot be done. Using both `Scheduler`s is not a advisable and you should choose which is better for you before starting to write your program.
 
 ## Using FlashLib with FRC Java Project
 
