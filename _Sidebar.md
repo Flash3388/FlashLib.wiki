@@ -2,7 +2,7 @@
   - [Robot Control Loop](https://github.com/Flash3388/FlashLib/wiki/Robot-Control-Loop)
   - [Robot Scheduling System](https://github.com/Flash3388/FlashLib/wiki/Robot-Scheduling-System)
   - [Communication Management System](https://github.com/Flash3388/FlashLib/wiki/Communication-Management-System)
-    - [The Communications Process](https://github.com/Flash3388/FlashLib/wiki/Communication-Management-System#the-communication-process)
+    - [The Communication Process](https://github.com/Flash3388/FlashLib/wiki/Communication-Management-System#the-communication-process)
   - [Dynamic Vision System](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System)
     - [Vision Process](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System#the-vision-process)
     - [Running and Controlling Vision](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System#running-and-controlling-vision)
