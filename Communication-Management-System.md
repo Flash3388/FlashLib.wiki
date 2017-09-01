@@ -5,7 +5,7 @@ The Communication Management System manages communication between two different 
 
 ![Communication system](https://i.imgur.com/ci6iPa5.png)
 
-When a Sendable is created, it is assigned an ID. When connection is established with a remote side, data about each Sendable is sent. If a Sendable with the same ID exists the 2 object begin communication, if not an attempt is done to create a Sendable for communication according to the data of the remote Sendable. 
+When a Sendable is added to a communications manager, it is assigned an ID. When connection is established with a remote side, data about each Sendable is sent. If a Sendable with the same ID exists the 2 object begin communication, if not an attempt is done to create a Sendable for communication according to the data of the remote Sendable. 
 
 Creation of Sendable objects is done using a SendableCreator object, SendableCreators receive data about a Sendable, specifically a byte indicating a type, and create an object to communicate with that Sendable. Creation of objects by type has to be implemented by users.
 
