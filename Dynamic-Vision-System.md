@@ -23,7 +23,7 @@ FlashLib comes with an OpenCV implementation ready for use.
 
 ### VisionFilter
 
-The `VisionFilter` class provides a base for vision filters used in the vision system. It contains one method to be implemented: `process`. This method provides receives a `VisionSource` object and is responsible for executing the filter logic.
+The `VisionFilter` class provides a base for vision filters used in the vision system. It contains one method to be implemented: `process`. This method receives a `VisionSource` object and is responsible for executing the filter logic.
 
 When relying on XML or byte stream processing creation, it is possible to provide each filter with parameters, allowing for more complex control of its operation. Parameters are defined as properties from FlashLib's beans package. There are 4 possible property types:
 * IntegerProperty
@@ -41,7 +41,7 @@ In addition, filters should have at least two constructors:
 * An empty constructor, which will be used by the automatic creation prrocess of XML and byte streams
 * Full constructor, which will be used manually by developers
 
-To allow for easy definision of filters for serialization, it is possible to use a 'FilterCreator' object. Such objects
+To allow for easy definision of filters for serialization, it is possible to use a `FilterCreator` object. Such objects
 convert between a filter class and a string name representing that class, meaning that when defining a filter in XML it is possible to name it `color` instead of `edu.flash3388.flashlib.vision.ColorFilter`. 
 
 Existing built-in implementations are:
@@ -94,7 +94,7 @@ To allow users to manually save post-vision results, we introduced the `Analysis
 
 It is possible to serialize and deserialize `AnalysisCreator` object from XML files and byte streams. Meaning that like filters, they can be saved and transfer. `AnalysisCreator`s also feature a parameter option like vision filters which works exactly the same. Because of that, please follow the same rules put in place for creating a custom `VisionFilter` object here, to make sure the serialization functions currectly.
 
-Unlike `VisionFilter`, this class does not have a converasion to a String name for serialization and deserialization. Because of that, the classes name and package will be used.
+Unlike `VisionFilter`, this class does not have a conversion to a String name for serialization and deserialization. Because of that, the classes name and package will be used.
 
 Existing built-in implementations are:
 * `GroupedAnalysisCreator`: treats all remaining contours as one and gets the default `Analysis` data for that.
@@ -102,7 +102,7 @@ Existing built-in implementations are:
 
 ### VisionProcessing
 
-As stated before, the `VisionProcessing` object is responsible for storing the processing data and performing the vision process. It can hold a collection of `VisionFilter` and one `AnalysisCreator`. All of which can be serialized and deserialed through XML and byte streams.
+As stated before, the `VisionProcessing` object is responsible for storing the processing data and performing the vision process. It can hold a collection of `VisionFilter` and one `AnalysisCreator`. All of which can be serialized and deserialized through XML and byte streams.
 
 To perform the vision process, simply call `processAndGet` and pass it a `VisionSource` object. This method will return an `Analysis` object if one was created, null otherwise. If no `AnalysisCreator` object was set to a `VisionProcessing` object, the `Analysis` object will be received from the `VisionSource` by calling `getResult`. This however, will return an object whose implementation depends on the `VisionSource` implementation and this method is not recommended.
 
@@ -146,13 +146,13 @@ A vision control object is represented by the `Vision` interface. The interface 
 
 The `Vision` interface considers two types of `Analysis` objects:
 * New: an `Analysis` object is considered new if the time since it was received from the vision process has not exceeded a timeout which can be changed by the user.
-* Normal: corespands to any `Analysis` object.
+* Normal: corresponds to any `Analysis` object.
 
 The idea of a "new" `Analysis` object is to allow us to make sure the data is up to date. If too much time has passed, then the analysis data is most likely no longer updated with the current real-time events. This concept is crucial when working with robots.
 
 There are 2 implementations to `Vision`:
 * `VisionRunner`: for locally running vision processing
-* `RemoteVision`: for remotly controlling a vision process
+* `RemoteVision`: for remotely controlling a vision process
 
 ### VisionRunner
 
@@ -166,4 +166,4 @@ This class also extends `Sendable` from the communication system. This allows us
 
 ### RemoteVision
 
-`RemoteVision` allows users to control a `VisionRunner` object remotly using the FlashLib communications system. This class too implements `Vision`, but provides different logic to allow for remote control. It is possible to attach a `VisionProcessing` object locally. This object will be sent to the remote `VisionRunner` sendable.
+`RemoteVision` allows users to control a `VisionRunner` object remotely using the FlashLib communications system. This class too implements `Vision`, but provides different logic to allow for remote control. It is possible to attach a `VisionProcessing` objects locally, they will be sent to the remote `VisionRunner` sendable.
