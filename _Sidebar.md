@@ -4,7 +4,7 @@
   - [Communication Management System](https://github.com/Flash3388/FlashLib/wiki/Communication-Management-System)
     - [The Communication Process](https://github.com/Flash3388/FlashLib/wiki/Communication-Management-System#the-communication-process)
   - [Dynamic Vision System](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System)
-    - [Vision Process](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System#the-vision-process)
+    - [The Vision Process](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System#the-vision-process)
     - [Running and Controlling Vision](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System#running-and-controlling-vision)
   - [Flashboard](https://github.com/Flash3388/FlashLib/wiki/Flashboard)
     - [Dashboard](https://github.com/Flash3388/FlashLib/wiki/Flashboard#dashboard)
