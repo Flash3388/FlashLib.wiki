@@ -23,7 +23,7 @@ The util package in FlashLib provides a varying types of utilities, from array u
   * Finding the local interface address
   * etc
 
-Those are just examples of what FlashUtil provides to perform with ease.
+Those are just examples of what `FlashUtil` provides to perform with ease.
 
 ## Log
 
@@ -42,8 +42,8 @@ The beans hierarchy is divided in the following manner:
   1. `ValueSource`: Generic getter interface
   2. `Property`: Generic getter and setter interface
 * Type-specific beans (int, double, string, boolean):
-  1. Source (`IntegerSource, DoubleSource, BooleanSource, StringSource`): type-specific getter interface
-  2. Property (`IntegerProperty, DoubleProperty, BooleanProperty, StringProperty`): type-specific getter and setter interface. Also extends the generic Property with the appropriate type argument.
+  1. Source (`IntegerSource`, `DoubleSource`, `BooleanSource`, `StringSource`): type-specific getter interface
+  2. Property (`IntegerProperty`, `DoubleProperty`, `BooleanProperty`, `StringProperty`): type-specific getter and setter interface. Also extends the generic Property with the appropriate type argument.
 
 Each property type has an exisiting implementation which uses a variable to store data:
 * Generic Property: `SimpleProperty`
@@ -58,8 +58,8 @@ to value changes and even binding of 2 observables to each other. The observable
   1. `ObservableValue`: Generic observable which extends ValueSource
   2. `ObservableProperty`: Generic observable which extends Property
 * Type-specific observables (int, double, string, boolean):
-  1. ObservableValue (`ObservableIntegerSource, ObservableDoubleSource, ObservableBooleanSource, ObservableStringSource`): type-specific observable. extends both ObservableValue with the appropriate type arguments and the appropriate Source for the type
-  2. ObservableProperty (`ObservableIntegerProperty, ObservableDoubleProperty, ObservableBooleanProperty, ObservableStringProperty`): type-specific observable. Also extends the generic Property with the appropriate type argument.
+  1. ObservableValue (`ObservableIntegerSource`, `ObservableDoubleSource`, `ObservableBooleanSource`, `ObservableStringSource`): type-specific observable. extends both ObservableValue with the appropriate type arguments and the appropriate Source for the type
+  2. ObservableProperty (`ObservableIntegerProperty`, `ObservableDoubleProperty`, `ObservableBooleanProperty`, `ObservableStringProperty`): type-specific observable. Also extends the generic Property with the appropriate type argument.
 
 Each property type has an exisiting implementation which uses a variable to store data:
 * Generic ObservableProperty: `SimpleObservableProperty`
