@@ -3,6 +3,8 @@
   - [Robot Scheduling System](https://github.com/Flash3388/FlashLib/wiki/Robot-Scheduling-System)
   - [Communication Management System](https://github.com/Flash3388/FlashLib/wiki/Communication-Management-System)
   - [Dynamic Vision System](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System)
+    - [Vision Process](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System#the-vision-process)
+    - [Running and Controlling Vision](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System#running-and-controlling-vision)
   - [Flashboard](https://github.com/Flash3388/FlashLib/wiki/Flashboard)
     - [Dashboard](https://github.com/Flash3388/FlashLib/wiki/Flashboard#dashboard)
     - [Controls](https://github.com/Flash3388/FlashLib/wiki/Flashboard#controls)
