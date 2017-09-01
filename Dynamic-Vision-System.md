@@ -1,7 +1,5 @@
 The Dynamic Vision System provides an easy-to-use automatic image processing which requires 0 code writing to process an image. 
 
-## How does it work?
-
 Image processing is done by running filters over an image that filter out unwanted data. The remaining data is usually the wanted data, which is than used in different ways. The Dynamic Vision System works in a similar way, but spares the need to manually create filters, use them on an image and read the result.
 
 ![Vision System](https://i.imgur.com/jDMEVKN.png)
@@ -140,3 +138,31 @@ Existing built-in implementations are:
 * `CvSource`: using the OpenCV library
 
 ## Running and Controlling Vision
+
+Although can be done manually, FlashLib provides logic for easily controling and running vision processing, including remote control.
+
+A vision control object is represented by the `Vision` interface. The interface provides abstract logic for retreiving `Analysis` objects, controling the execution of a vision process and consideres the existance of multiple `VisionProcessing` objects.
+
+The `Vision` interface considers two types of `Analysis` objects:
+* New: an `Analysis` object is considered new if the time since it was received from the vision process has not exceeded a timeout which can be changed by the user.
+* Normal: corespands to any `Analysis` object.
+
+The idea of a "new" `Analysis` object is to allow us to make sure the data is up to date. If too much time has passed, then the analysis data is most likely no longer updated with the current real-time events. This concept is crucial when working with robots.
+
+There are 2 implementations to `Vision`:
+* `VisionRunner`: for locally running vision processing
+* `RemoteVision`: for remotly controlling a vision process
+
+### VisionRunner
+
+`VisionRunner` is an abstract class, providing implementation for most of `Vision`. It performs the vision process locally and holds a collection of `VisionProcessing` objects with the ability to switch between them. 
+
+The abstraction of this class is to allow multiple ways to run the vision process locally. There are 2 implementations:
+* `SimpleVisionRunner`: for synchronized vision process running
+* `ThreadedVisionRunner`: for asynchronized vision process running
+
+This class also extends `Sendable` from the communication system. This allows user to control this class remotly. However the remote control is already implemented through `RemoteVision` so manual implementation is unnecessary.
+
+### RemoteVision
+
+`RemoteVision` allows users to control a `VisionRunner` object remotly using the FlashLib communications system. This class too implements `Vision`, but provides different logic to allow for remote control. It is possible to attach a `VisionProcessing` object locally. This object will be sent to the remote `VisionRunner` sendable.
