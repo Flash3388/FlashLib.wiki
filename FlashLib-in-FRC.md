@@ -23,11 +23,11 @@ Both FlashLib and WPILib provide dashboard for operators: Flashboard and SmartDa
 
 ### Communications
 
-While FlashLib provides the Communication Management System, WPILib has its NetworkTables. The two do not intersect which means they both can be used at the same time. It is even possible to convert FlashLib Sendables to WPILib Tables.
+While FlashLib provides the Communication Management System, WPILib has its NetworkTables. The two do not intersect which means they both can be used at the same time. It is even possible to convert FlashLib `Sendables` to WPILib `Tables`.
 
 ### Scheduler
 
-When initializing FlashLib, it is possible to decide whether to use the Scheduling system. Since systems from both libraries provide similar service, choosing which is based on comfort and performance. Although it is possible to convert between Action and Command, convering between System and Subsystem cannot be done. Using both Schedulers is not a advisable and you should choose which is better for you before starting to write your program.
+When initializing FlashLib, it is possible to decide whether to use the Scheduling system. Since systems from both libraries provide similar service, choosing which is based on comfort and performance. Although it is possible to convert between `Action` and `Command`, convering between `SubSystem` in FlashLib and `Subsystem` in WPILib cannot be done. Using both `Scheduler`s is not a advisable and you should choose which is better for you before starting to write your program.
 
 ## Using FlashLib with FRC Java Project
 
