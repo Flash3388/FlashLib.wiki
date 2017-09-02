@@ -18,7 +18,7 @@ In order to allow flexibility with the system, the actual sending and receiving 
 
 The `Sendable` class provides abstract logic for a node in the communications system. Each `Sendable` object conducts communications with a remote counterpart, and data between them is organized by the manager and transfered accordingly, so there is no need to worry about unwanted data.
 
-A `Sendable` object as an ID which is assigned to it by the communications manager. This ID is used to identify the object and its counterpart, making sure data is transfered currectly. So for two `Sendable` objects to communicate, they must have the same ID.
+A `Sendable` object has an ID which is assigned to it by the communications manager. This ID is used to identify the object and its counterpart, making sure data is transfered currectly. So for two `Sendable` objects to communicate, they must have the same ID.
 
 In addition to an ID, each `Sendable` object has a "type": a byte which can be used by users to dynamically create `Sendable` objects. When connection is established by the manager, there is an attempt to locate the remote counterpart `Sendable` with a matching ID. If non exist, it is possible to create one on the spot using a `SendableCreator` object. The type byte can be used by users to identify which `Sendable` object to create as the counterpart. This means, each `Sendable` class should have a unique type.
 
@@ -105,3 +105,13 @@ In addition to provided abstract logic for `CommInterface`, there are several fu
 The `Communications` class is the communications manager used in FlashLib. It performs the communication in a thread and can hold a collection of `Sendable` objects and one `SendableCreator`. 
 
 This class receives a `CommInterface` in its constructor which is used for the communications transfer. If this manager should be a server, meaning it should wait for a client to connect to it, then the `CommInterface` must be a server. Keep in mind that the manager was built to communicate with one remote manager and not several.
+
+When connection with a remote manager is established, the preperation of `Sendable`s is done. This is when ID are allocated and it is done sequentially - by the order of attachment to the manager. The allocation starts with a minimum ID which can be defined by users (`setMinID(id)`). After a disconnection/connection loss, the ID are reset for its `Sendable` so that they can be reallocated in the next connection, meaning that a `Sendable` does not keep an ID forever. In addition, if a `Sendable` was detached from the manager, this will mean that after another connection the ID previously allocated to it will be allocated to a different object.
+
+When planning communication with this system, there are a few possible designs:
+* One side will attach `Sendable`s and the other will create them with a `SendableCreator`.
+* Both sides attach `Sendable` objects with a matching order so that ID will be allocated accordingly.
+* Both sides attach `Sendable` objects but each side has a different minimum ID. Both sides will use `SendableCreator` to
+create counterparts.
+
+The second design is not recommanded since it is prone to possible user errors. 
