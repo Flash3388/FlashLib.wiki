@@ -1,5 +1,4 @@
 - [Home](https://github.com/Flash3388/FlashLib/wiki)
-  - [Robot Control Loop](https://github.com/Flash3388/FlashLib/wiki/Robot-Control-Loop)
   - [Robot Scheduling System](https://github.com/Flash3388/FlashLib/wiki/Robot-Scheduling-System)
     - [Overview](https://github.com/Flash3388/FlashLib/wiki/Robot-Scheduling-System#overview)
   - [Communication Management System](https://github.com/Flash3388/FlashLib/wiki/Communication-Management-System)
