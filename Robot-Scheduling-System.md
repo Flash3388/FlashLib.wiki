@@ -35,6 +35,6 @@ The scheduler is responsible for execution of `Action`s and is represented by th
 
 To run the scheduler cycle, which is responsible for execution and monitoring, call the `run` method. It should be called periodically to allow for continuous execution.
 
-To add a `Runnable` object for execution, call `addTask`, and to remove it, call `remove`. But when working with `Action` objects, use the `start` and `cancel` methods in `Action` instead. 
+To add a `Runnable` object for continuous execution, call `addTask`, and to remove it, call `remove`. For a single execution, call 'execute'. But when working with `Action` objects, use the `start` and `cancel` methods in `Action` instead. 
 
 When creating a `Subsystem` it will be automatically registered into the scheduler so that it could be monitored for default action execution.
