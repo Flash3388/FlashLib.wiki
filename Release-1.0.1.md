@@ -48,7 +48,7 @@ The Dynamic Vision System was a major focus for this release. Improvements were 
 * Vision Control: To further abstraction and simplify use, Vision implementations were improved. `VisionRunner` is now able to work with any library implementation without the need for a different implementation. Further more, implementations of `VisionRunner` merely change the way vision is ran. There are 2 built-in implementations:
   * `SimpleVisionRunner`: A synchronized implementation used to run vision manually. 
   * `ThreadedVisionRunner`: A unsyncronized implementation which uses a thread to run the vision.
-* An large addition of template matching into the vision system was done including OpenCV implementation
+* A large addition of template matching into the vision system was done including OpenCV implementation
 
 ### Communications Management System
 
