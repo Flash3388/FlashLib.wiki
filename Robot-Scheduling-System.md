@@ -1,43 +1,40 @@
-The Robot Scheduling System acts like a small operating system and allows easy control of multiple systems at the same time. Each system on the robot is represented by a System object and can run a single Action at each given time. Those Actions are managed and scheduled by the Scheduler, which is also resposible of making sure to avoid collision between multiple Actions on a single System. When an Action is started, the Scheduler checks if the System already has an Action running on it, and cancels that Action. It is possible to define a default Action for each System. If no Action is running on that System and a default Action exists, that Action will be executed.
+The Robot Scheduling System acts like a small operating system and allows easy control of multiple systems at the same time. It provides the comfort and organization of not having to worry about execution of tasks for the robot and the easy ability to execute and monitor several activities on the robot at the same time.
 
-## How does it work?
-
+## Overview
 The scheduling system bases its operation on dividing the robot into different systems, each represented in a different class and provides logic for actuator control and sensor input:
 ![Robot Systems](http://i.imgur.com/7cdWonv.png)
 
-Each System can have one Action running on it at any given time. That Action is resposible for executing programmed control algorithms for that System. The Actions are executed by the Scheduler:
+Each system can have one action running on it at any given time. That action is responsible for executing programmed control algorithms for that system. The actions are executed by the scheduler:
 ![Scheduling System](https://i.imgur.com/Dq3qRNI.png)
 
-The Scheduler's main job is to execute Actions. When an Action is started, it is registred into the Scheduler. The Scheduler checks if the System it uses has another Action in execution, and if it does that Action is interrupted. Regardless, the new Action starts running.
+### Subsystem
 
-For safety reasons, the Scheduler can be easily disabled. When the robot enters Disabled mode in the control loop, the Scheduler is disabled as well and all Actions are removed, preventing execution of algorithms on Systems.
+A system on a robot can be the drive system which controls the drive motors, or a simple arm controlled by a single motor. In either case, each system is represented by the `Subsystem` class. To create a system, your class must extend `Subsystem` but there is no need to implement any method, the base is simply logic for control.
 
-## Wrapping Actions
+A `Subsystem` can have only one action running on it at any given time. This allows us to avoid control complications with that systems. 
 
-Sometimes we find ourselves in a situation where we want to use a single Action in multiple scenerios, each time with different settings. For example: We have a firing Action which is used to fire a cannon. We want to used that Action to fire continuosly during operator control, but we also want the same Action to be used during automatic control with a timeout. Such cases might force us to recrate the same Actions but with different settings.
+In addition, each system can have a default action: an action which will start running on the system if no other action is running at the moment.
 
-To avoid such issues, FlashLib introduces the concept of Action wrapping. 
+### Action
 
-The idea is that each Action can be wrapped inside an Action wrapper which adds specific settings to the execution of that action, but those settings remain only within the wrapper. Meaning that the wrapper will execute the Action with new settings, but if the Action is executed without the wrapper those settings will not exist.
+An action is represented by the class `Action`. To create an `Action`, simply extend the class and implement necessary methods. An action can be executed multiple times and can depend on multiple systems (the requirements). Once started, the execution process of an action is as following:
+* A check is performed to insure no other action is running on any of the required systems. If there are actions, they are canceled and their execution is stopped.
+* The action then starts and `initialize` is called.
+* While still executing:
+  * `execute` is called
+  * `isFinished` is called. If it returns `true` the action stops execution, otherwise execution continues.
+* When execution is done, if `isFinished` returned `true` then `end` is called, otherwise `interrupted` is called.
 
-![Wrapping](http://i.imgur.com/x1G97K2.png)
+There are 2 instances where `interrupted` can be called:
+* Someone called the `cancel` method to manually stop the action.
+* The scheduler canceled the action because another started running with an overlapping system requirement.
 
-So let's say we have a "move" Action which rotates a motor. It is possible to wrap it to execute with a timeout, let's call that Action "timed move". It is also possible to wrap it to execute for a System - "system move". When we run "move", the Action will execute normally. When we run "timed move" the Action will execute like "move" but will stop when a timeout was reached. And when we run "system move", the Action will execute like "move" but will have a System requirement.
+### Scheduler
 
-Basically, wrapping Actions gives us the ability to use a base Action with many different settings without needing to worry about changing the base, because only copies are used.
+The scheduler is responsible for execution of `Action`s and is represented by the class `Scheduler`. The scheduler can execute both `Runnable` objects and `Action` objects. It is a singleton class (Has only one instance). The scheduler is also responsible for start default actions for systems and for avoiding execution of several actions on one system.
 
-The following wrappers are available:
-- TimedAction: Executes an Action with a timeout.
-- SystemAction: Executes an Action with a System requirement.
+To run the scheduler cycle, which is responsible for execution and monitoring, call the `run` method. It should be called periodically to allow for continuous execution.
 
-## Specialized Actions
+To add a `Runnable` object for execution, call `addTask`, and to remove it, call `remove`. But when working with `Action` objects, use the `start` and `cancel` methods in `Action` instead. 
 
-There are a number of Actions which provide special functionalities that can be extremely useful in different cases:
-- InstantAction: An Action which executes only once.
-- ActionGroup: Executes several Actions in a sequence or in parallel.
-- ConditionalAction: Executes one of 2 Actions depending on the status of a boolean source. 
-- SelectableAction: Executes a single Action out of a collection of Actions depending on the value of an integer source.
-- RunnableAction: Executes a given Runnable object continuously.
-- InstantRunnableAction: Executes a given Runnable object once.
-- CombinedAction: Executes a number of Actions at the same time, continuously, until all are finished. Provides a base for complicated algorithms which combine multiple Actions.
-- SourceAction: A standard Action which provides a double source for post execution data reading. This type is used mostly for CombinedAction since the data source allows the main algorithm to read data about the motion requirement.
+When creating a `Subsystem` it will be automatically registered into the scheduler so that it could be monitored for default action execution.
