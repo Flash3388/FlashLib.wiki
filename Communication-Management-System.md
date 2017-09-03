@@ -4,15 +4,15 @@ Examples for the communications system can be found here: [Examples->communicati
 
 ## The Communication Process
 
-The Communication Management System manages communication between two different sides. Each side has an equal number of `Sendable` objects any of which sends and receives data individually:
+The Communication Management System manages communication between two different sides. Each side has an equal number of `Sendable` objects, any of which sends and receives data individually:
 
 ![Communication system](https://i.imgur.com/ci6iPa5.png)
 
 When a `Sendable` is added to a communications manager, it is assigned an ID. When connection is established with a remote side, data about each `Sendable` is sent. If a Sendable with the same ID exists the 2 object begin communication, if not an attempt is done to create a `Sendable` for communication according to the data of the remote `Sendable`. 
 
-Creation of `Sendable` objects is done using a `SendableCreator` object, `SendableCreator`s receive data about a `Sendable`, specifically a byte indicating a type, and create an object to communicate with that `Sendable`. Creation of objects by type has to be implemented by users.
+Creation of `Sendable` objects by the manager is done using a `SendableCreator` object. `SendableCreator`s receive data about a `Sendable`, specifically a byte indicating a type and a name, and create an object to communicate with that `Sendable`. Creation of objects by type has to be implemented by users.
 
-In order to allow flexibility with the system, the actual sending and receiving of data is seperated from the management system and is done using a `CommInterface`. `CommInterface`s serve as communication sockets. They are responsible for sending data to the other side, and receiving data from it in any way the want. A CommInterface can use TCP or UDP sockets, UART ports or any other possible way to transfer data.
+In order to allow flexibility with the system, the actual sending and receiving of data is seperated from the management system and is done using a `CommInterface`. `CommInterface`s serve as communication sockets. They are responsible for sending data to the other side, and receiving data from it, its implementation does not affect the operation of the manager. A CommInterface can use TCP or UDP sockets, UART ports or any other possible way to transfer data.
 
 ### Sendable
 
@@ -106,7 +106,9 @@ The `Communications` class is the communications manager used in FlashLib. It pe
 
 This class receives a `CommInterface` in its constructor which is used for the communications transfer. If this manager should be a server, meaning it should wait for a client to connect to it, then the `CommInterface` must be a server. Keep in mind that the manager was built to communicate with one remote manager and not several.
 
-When connection with a remote manager is established, the preperation of `Sendable`s is done. This is when ID are allocated and it is done sequentially - by the order of attachment to the manager. The allocation starts with a minimum ID which can be defined by users (`setMinID(id)`). After a disconnection/connection loss, the ID are reset for its `Sendable` so that they can be reallocated in the next connection, meaning that a `Sendable` does not keep an ID forever. In addition, if a `Sendable` was detached from the manager, this will mean that after another connection the ID previously allocated to it will be allocated to a different object.
+When connection with a remote manager is established, the preperation of `Sendable`s is done. This is when ID are allocated and it is done sequentially - by the order of attachment to the manager. The allocation starts with a minimum ID which can be defined by users (`setMinAllocationID(id)`). After a disconnection/connection loss, the ID are reset for its `Sendable` so that they can be reallocated in the next connection, meaning that a `Sendable` does not keep an ID forever. In addition, if a `Sendable` was detached from the manager, this will mean that after another connection the ID previously allocated to it will be allocated to a different object.
+
+If wanted, it is possible to force the allocation of an ID for a `Sendable` by using `attachForID`. If the manager is not connected and no other `Sendable` was forced with this ID, then no problem. But if the manager is connected, then the ID might already be allocated by the manager and this cannot be done.
 
 When planning communication with this system, there are a few possible designs:
 * One side will attach `Sendable`s and the other will create them with a `SendableCreator`.
