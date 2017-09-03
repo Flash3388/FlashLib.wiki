@@ -98,7 +98,7 @@ Unlike `VisionFilter`, this class does not have a conversion to a String name fo
 
 Existing built-in implementations are:
 * `GroupedAnalysisCreator`: treats all remaining contours as one and gets the default `Analysis` data for that.
-* `TemplateMatcherCreator`: uses template matching to find the wanted objects and gets the default `Analysis` data.
+* `TemplateAnalysisCreator`: uses template matching to find the wanted objects and gets the default `Analysis` data.
 
 ### VisionProcessing
 
