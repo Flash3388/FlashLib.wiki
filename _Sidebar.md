@@ -26,3 +26,4 @@
     - [Using FlashLib with FRC Java Project](https://github.com/Flash3388/FlashLib/wiki/FlashLib-in-FRC#using-flashlib-with-frc-java-project)
 - [Release 1.0.0](https://github.com/Flash3388/FlashLib/wiki/Relase-1.0.0)
 - [Release 1.0.1](https://github.com/Flash3388/FlashLib/wiki/Release-1.0.1)
+  - [Changelog](https://github.com/Flash3388/FlashLib/wiki/Release-1.0.1#changelog)
