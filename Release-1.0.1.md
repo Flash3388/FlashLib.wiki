@@ -8,7 +8,7 @@ The second release of FlashLib, 1.0.1 improves upon the structure and general us
 
 * Addition of utility functions to `FlashUtil`
 * `ConstantsHandler` was integerated with the new beans package
-* `Log is` now abstract and can be implemented for different logging types. Built-in implementations:
+* `Log` is now abstract and can be implemented for different logging types. Built-in implementations:
   * `SimpleStreamLog`: A simple log which keeps an open stream with 2 log files: error log and standard log. Since this implementation keeps an open stream, if the software crashes the data will be lost. Useful for simple softwares without any danger of crash issues or simple runtime debugging.
   * `SimpleBufferedLog`: A log which keeps a buffer and saves data to a file when the buffer is used or by a manual user call. Since this implementation does not keep an open stream, a software crash would not result in data loss. Useful for robotic softwares or when a chance for software crash is possible.
 
