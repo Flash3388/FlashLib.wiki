@@ -1,7 +1,5 @@
 Release 1.0.1 is an update for the original 1.0.0 intended for FRC use. It includes bug fixes and many improvements and addition to both Flashboard and FlashLib for Java.
 
-## Overview
-
 The second release of FlashLib, 1.0.1 improves upon the structure and general use of FlashLib. Work was done across the entire library, improving the works of existing features and code while adding and integrating new ones. This release did not focus on non-FRC robot control, but rather focused on the entire FlashLib and all of its features. Because of that, although possible, non-FRC robot control is far from ready.
 
 ## Changelog
