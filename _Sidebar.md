@@ -27,3 +27,5 @@
 - [Release 1.0.0](https://github.com/Flash3388/FlashLib/wiki/Relase-1.0.0)
 - [Release 1.0.1](https://github.com/Flash3388/FlashLib/wiki/Release-1.0.1)
   - [Changelog](https://github.com/Flash3388/FlashLib/wiki/Release-1.0.1#changelog)
+- [Release 1.0.2](https://github.com/Flash3388/FlashLib/wiki/Release-1.0.2)
+  - [Changelog](https://github.com/Flash3388/FlashLib/wiki/Release-1.0.2#changelog)
