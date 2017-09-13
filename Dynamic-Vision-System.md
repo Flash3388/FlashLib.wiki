@@ -11,15 +11,15 @@ The vision process is done by:
 * Running defined filters over an image
 * Attempting to extract an analysis of objects from the image
 
-This process is done by a `VisionProcessing` object. This object, contains a collections of filters in the form of `VisionFilter` objects and one `AnalysisCreator` object which is responsible for returning post-vision analysis of the image in the form of an `Analysis` object. 
+This process is done by a `VisionProcessing` object. This object contains a collections of filters in the form of `VisionFilter` objects, and one `AnalysisCreator` object which is responsible for returning post-vision analysis of the image in the form of an `Analysis` object. 
 
 ![Vision Process](http://i.imgur.com/RQCMA65.png)
 
 It is possible to load and save data of a `VisionProcessing` to XML files or byte streams, allowing transfer and easy loading of processing parameters.
 
-Since there are many libraries providing algorithms and logic for performing vision processing, FlashLib allows users to use any wanted library. To use a library, it is necessary to implement a `VisionSource` object, which provides abstract logic for performing vision algorithms. It is then necessary to pass that object to the used `VisionProcessing` object when processing the vision filters.
+Since there are many libraries providing algorithms and logic for performing vision processing, FlashLib allows users to use any wanted library. To use a library, it is necessary to implement the `VisionSource` interface, which provides abstract logic for performing vision algorithms. It is then necessary to pass that object to the used by a `VisionProcessing` object when processing the vision filters.
 
-FlashLib comes with an OpenCV implementation ready for use.
+FlashLib provides a built-in OpenCV implementation.
 
 ### VisionFilter
 
