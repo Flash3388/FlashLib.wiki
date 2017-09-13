@@ -47,9 +47,9 @@ how you want to use FlashLib.
 To fully use FlashLib, ignoring most WPILib features, follow the next steps:
 * Create a `Sample Robot Project`
 * Delete the contents of the created `Robot` class
-* Extend `FlashRio` instead of `SampleRobot`
+* Extend `IterativeFRCRobot` instead of `SampleRobot`
 
-`FlashRio` is the base for an iterative robot fully using FlashLib. The base automatically initializes FlashLib according to given parameters and runs a control loop similar to `IterativeRobot` provided by WPILib. When extending this class you must implement the following methods:
+`IterativeFRCRobot` is the base for an iterative robot fully using FlashLib. The base automatically initializes FlashLib according to given parameters and runs a control loop similar to `IterativeRobot` provided by WPILib. When extending this class you must implement the following methods:
 * preInit: This method is called before initializing FlashLib and receives an instance of `RobotInitializer`. This class holds variables which provide data about the initialization of FlashLib. 
 * initRobot: called after FlashLib was initialized. Here you should initialize your robot and systems.
 * disabledInit: called when the control loop enters `disabled` mode. Use to initialize your robot systems to `disabled` mode.
@@ -62,6 +62,8 @@ To fully use FlashLib, ignoring most WPILib features, follow the next steps:
 * testPeriodic: called while the robot is in `test` mode every ~10 ms after the scheduler has run.
 
 Each time the robot loop has switched control mode (disabled, autonomous, teleop, test), the scheduler removes all `Actions` currently executing.
-An important feature of `FlashRio` is power tracking. While running, the robot loop tracks the power status in the PDP. If the voltage is too low, the current draw is too high or a brownout is detected, data will be logged into a power log allowing users to track power issues. It is possible to set the voltage and current draw thresholds in `preInit`. It is also possible to set whether or not to track power problems in in `preInit`.
+An important feature of `IterativeFRCRobot` is power tracking. While running, the robot loop tracks the power status in the PDP. If the voltage is too low, the current draw is too high or a brownout is detected, data will be logged into a power log allowing users to track power issues. It is possible to set the voltage and current draw thresholds in `preInit`. It is also possible to set whether or not to track power problems in in `preInit`.
 
-For examples on using `FlashRio` please refer to the examples folder.
+For examples on using `IterativeFRCRobot` please refer to the examples folder.
+
+User wishing for a simpler base for a FRC robots, can use extend `SimpleIterativeFRCRobot` class instead. This base doesn't provide customized initialization or power logging like `IterativeFRCRobot` and has only a simple robot loop. FlashLib is initialized for basic FRC usage like before, meaning that Flashboard isn't initialized. Users can initialize it manually if they wish.
