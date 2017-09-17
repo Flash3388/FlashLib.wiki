@@ -1,20 +1,21 @@
-The FlashLib Hardware Abstraction Layer provides abstract control of IO for several platforms, thus allowing easy development for multiple robotic platforms. Current platforms in development are BeagleBone Black and Raspberry PI.
+The FlashLib Hardware Abstraction Layer provides abstract control of IO for several platforms, thus allowing easy development for multiple robotic platforms.
 
-## How does it work?
-When it comes to robot control, there are several layers:
+## Concept
+
+The Hardware Abstraction Layer (HAL) is a method to allow simple use with multiple platforms. It provides an abstract layer to perform IO actions with any platform allowing users to code once and use on all platforms. Each platform will have to provide an implementation for the abstraction to be used. Several built-in implementations are available, bu users might have to implement their own if implementation for the wanted platform is not provided.
+
+Using the HAL, provides our robot with the following layers of code:
 
 ![HAL](https://i.imgur.com/wqSXVRm.png)
 
 - Control Layer: The highest layer, where most user code is written. This layer consists of device usage,
 motion algorithms, control loops, etc.
-- Device Layer: Provides interfacing with electronic devices: Motor Controllers, Sensors, etc. User code can be written here as well, but usually it's not neccessary.
+- Device Layer: Provides interfacing with electronic devices: Motor Controllers, Sensors, etc. User code can be written here as well, but usually it's not necessary.
 - Hardware Layer: Made out of 2 parts, this is the lowest layer. It provides electronic interfacing and IO.
-  - Interface: The interface part provides an abstract code for IO usage. This part is merely abstract and does not directly interface with hardware. Since it is abstract, this code can be used for multiple platforms without a problem.
-  - Control: The control part is resposible for directly accessing the hardware on the platform. Each platform needs a seperate implementation of this part, since the hardware is different.
+  - Interface: The interface part provides an abstract code for IO usage. This part is merely abstract and does not directly interface with hardware. Since it is abstract, this code can be used for multiple platforms without a problem. This is the basic HAL.
+  - Control: The control part is responsible for directly accessing the hardware on the platform. Each platform needs a separate implementation of this part, since the hardware is different. This layer contains the HAL implementations.
 
-The Hardware Abstraction Layer (HAL) is a method to allow simple use with multiple platforms. We aim to provide a general layer with easy interfacing and several platform specific implementations. Meaning that it is possible to create your own platform implementation to other platforms.
-
-## Platforms
+## Implementations
 
 Since there are a lot of platforms available on the market, we will provide implementations for only several platforms.
 
@@ -27,8 +28,7 @@ Developed by BeagleBoard.org, BeagleBone Black is a cheap robotics platform. It 
 What makes the BeagleBone Black such a great platform is its PRUs. While the main processor runs the main robot code, 
 we can use the PRUs to perform real-time operations. Examples for such operations include real-time IO, real-time event responses, real-time calculations and more.
 
-The Hardware Abstraction Layer relays heavily on the PRUs. An IO manager runs on a PRU and is responsible for handling IO with the hardware, while the main processor runs the logic using that IO data:
+The BeagleBone Black is provided with 2 implementations:
 
-![BBB-HAL](https://i.imgur.com/P9FBY3e.png)
-
-### Raspberry PI
+- Basic implementations: A basic IO interaction with runs on the ARM processor. Uses a thread to perform time sensitive tasks, but cannot promise to perform them with accuracy.
+- PRU implementation: The recommended implementation, uses one of the on-board PRUs to perform all IO tasks. Interacts with the PRU from the ARM and tasks it with IO interactions as well as any other tasks. Provides actual real-time accuracy and is preferable when working on sophisticated systems.
