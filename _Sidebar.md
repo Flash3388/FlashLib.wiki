@@ -10,6 +10,8 @@
     - [Dashboard](https://github.com/Flash3388/FlashLib/wiki/Flashboard#dashboard)
     - [Controls](https://github.com/Flash3388/FlashLib/wiki/Flashboard#controls)
   - [Hardware Abstraction Layer](https://github.com/Flash3388/FlashLib/wiki/Hardware-Abstraction-Layer)
+    - [Concept](https://github.com/Flash3388/FlashLib/wiki/Hardware-Abstraction-Layer#concept)
+    - [Implementations](https://github.com/Flash3388/FlashLib/wiki/Hardware-Abstraction-Layer#implementations)
   - [Utilities Package](https://github.com/Flash3388/FlashLib/wiki/Utilities-Package)
     - [FlashUtil](https://github.com/Flash3388/FlashLib/wiki/Utilities-Package#flashutil)
     - [Log](https://github.com/Flash3388/FlashLib/wiki/Utilities-Package#log)
