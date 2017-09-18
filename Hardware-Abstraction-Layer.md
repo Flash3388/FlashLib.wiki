@@ -2,7 +2,7 @@ The FlashLib Hardware Abstraction Layer provides abstract control of IO for seve
 
 ## Concept
 
-The Hardware Abstraction Layer (HAL) is a method to allow simple use with multiple platforms. It provides an abstract layer to perform IO actions with any platform allowing users to code once and use on all platforms. Each platform will have to provide an implementation for the abstraction to be used. Several built-in implementations are available, bu users might have to implement their own if implementation for the wanted platform is not provided.
+The Hardware Abstraction Layer (HAL) is a method to allow simple use with multiple platforms. It provides an abstract layer to perform IO actions with any platform allowing users to code once and use on all platforms. Each platform will have to provide an implementation for the abstraction to be used. Several built-in implementations are available, but users might have to implement their own if implementation for the wanted platform is not provided.
 
 Using the HAL, provides our robot with the following layers of code:
 
@@ -30,5 +30,5 @@ we can use the PRUs to perform real-time operations. Examples for such operation
 
 The BeagleBone Black is provided with 2 implementations:
 
-- Basic implementations: A basic IO interaction with runs on the ARM processor. Uses a thread to perform time sensitive tasks, but cannot promise to perform them with accuracy.
-- PRU implementation: The recommended implementation, uses one of the on-board PRUs to perform all IO tasks. Interacts with the PRU from the ARM and tasks it with IO interactions as well as any other tasks. Provides actual real-time accuracy and is preferable when working on sophisticated systems.
+- Basic implementations: A basic IO interaction which runs on the ARM processor. Uses a thread to perform time sensitive tasks, but cannot promise to perform them with accuracy.
+- PRU implementation: The recommended implementation, uses one of the on-board PRUs to perform all IO tasks. Interacts with the PRU from the ARM and tasks it with IO interactions as well as any other actions. Provides actual real-time accuracy and is preferable when working on sophisticated systems.
