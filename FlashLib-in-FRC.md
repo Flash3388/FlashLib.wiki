@@ -3,6 +3,8 @@ From the start, FlashLib was meant to support FRC teams, but was never intended 
 FlashLib was built with the concept of abstraction, allowing user to use it anywhere including in FRC. We already provided
 implementations of the library for FRC, but it is still possible to provide custom implementations. 
 
+Note that when using FlashLib with FRC robot, it is important to avoid the `edu.flash3388.flashlib.robot.sbc` package. This package was intended for non-FRC robots only. All FRC-only code can be found under `edu.flash3388.flashlib.robot.frc`.
+
 ## WPILib Integration
 
 To allow teams to use both WPILib and FlashLib, we designed the library to function in individual parts, so that it is possible to use only a part of FlashLib. That means that systems provided by both libraries won't intersect, but rather allow users to choose which of the two they wish to use.
@@ -35,7 +37,7 @@ Using FlashLib in an FRC Java Project in very simple and there are many ways to 
 
 ### Preperations
 
-First it is required to build the library (or use downloaded binaries) and copy `flashlib.jar` to the wpilib user libraries folder under `your user/wpilib/user/java/lib`. Once there, FlashLib will be automatically imported when a new project is created and automatically deployed to the RoboRio with the robot project.
+First it is required to build the library (or use downloaded binaries) and copy `flashlib.jar` to the wpilib user libraries folder under `{your user}/wpilib/user/java/lib`. Once there, FlashLib will be automatically imported when a new project is created and automatically deployed to the RoboRio with the robot project.
 
 ### Choosing Appropriate Project
 
@@ -50,20 +52,20 @@ To fully use FlashLib, ignoring most WPILib features, follow the next steps:
 * Extend `IterativeFRCRobot` instead of `SampleRobot`
 
 `IterativeFRCRobot` is the base for an iterative robot fully using FlashLib. The base automatically initializes FlashLib according to given parameters and runs a control loop similar to `IterativeRobot` provided by WPILib. When extending this class you must implement the following methods:
-* preInit: This method is called before initializing FlashLib and receives an instance of `RobotInitializer`. This class holds variables which provide data about the initialization of FlashLib. 
-* initRobot: called after FlashLib was initialized. Here you should initialize your robot and systems.
-* disabledInit: called when the control loop enters `disabled` mode. Use to initialize your robot systems to `disabled` mode.
-* disabledPeriodic: called while the robot is in `disabled` mode every ~10 ms after the scheduler has run.
-* teleopInit: called when the control loop enters `teleop` mode. Use to initialize your robot systems to `teleop` mode.
-* teleopPeriodic: called while the robot is in `teleop` mode every ~10 ms after the scheduler has run.
-* autonomousInit: called when the control loop enters `autonomous` mode. Use to initialize your robot systems to `autonomous` mode.
-* autonomousPeriodic: called while the robot is in `autonomous` mode every ~10 ms after the scheduler has run.
-* testInit: called when the control loop enters `test` mode. Use to initialize your robot systems to `test` mode.
-* testPeriodic: called while the robot is in `test` mode every ~10 ms after the scheduler has run.
+* `preInit`: This method is called before initializing FlashLib and receives an instance of `RobotInitializer`. This class holds variables which provide data about the initialization of FlashLib. A default empty implementation is provided for this method so implementing this method is a choice.
+* `initRobot`: called after FlashLib was initialized. Here you should initialize your robot and systems.
+* `disabledInit`: called when the control loop enters `disabled` mode. Use to initialize your robot systems to `disabled` mode.
+* `disabledPeriodic`: called while the robot is in `disabled` mode every ~10 ms after the scheduler has run.
+* `teleopInit`: called when the control loop enters `teleop` mode. Use to initialize your robot systems to `teleop` mode.
+* `teleopPeriodic`: called while the robot is in `teleop` mode every ~10 ms after the scheduler has run.
+* `autonomousInit`: called when the control loop enters `autonomous` mode. Use to initialize your robot systems to `autonomous` mode.
+* `autonomousPeriodic`: called while the robot is in `autonomous` mode every ~10 ms after the scheduler has run.
+* `testInit`: called when the control loop enters `test` mode. Use to initialize your robot systems to `test` mode. A default empty implementation is provided for this method so implementing this method is a choice.
+* `testPeriodic`: called while the robot is in `test` mode every ~10 ms after the scheduler has run. A default empty implementation is provided for this method so implementing this method is a choice.
 
 Each time the robot loop has switched control mode (disabled, autonomous, teleop, test), the scheduler removes all `Actions` currently executing.
 An important feature of `IterativeFRCRobot` is power tracking. While running, the robot loop tracks the power status in the PDP. If the voltage is too low, the current draw is too high or a brownout is detected, data will be logged into a power log allowing users to track power issues. It is possible to set the voltage and current draw thresholds in `preInit`. It is also possible to set whether or not to track power problems in in `preInit`.
 
 For examples on using `IterativeFRCRobot` please refer to the examples folder.
 
-User wishing for a simpler base for a FRC robots, can use extend `SimpleIterativeFRCRobot` class instead. This base doesn't provide customized initialization or power logging like `IterativeFRCRobot` and has only a simple robot loop. FlashLib is initialized for basic FRC usage like before, meaning that Flashboard isn't initialized. Users can initialize it manually if they wish.
+User wishing for a simpler base for a FRC robots, can extend the `SimpleIterativeFRCRobot` class instead. This base doesn't provide customized initialization or power logging like `IterativeFRCRobot` and has only a simple robot loop. FlashLib is initialized for basic FRC usage, meaning that Flashboard isn't initialized. Users can initialize it manually if they wish.
