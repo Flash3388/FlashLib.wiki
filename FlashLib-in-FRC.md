@@ -33,7 +33,7 @@ When initializing FlashLib, it is possible to decide whether to use the Scheduli
 
 ## Using FlashLib with FRC Java Project
 
-Using FlashLib in an FRC Java Project in very simple and there are many ways to use the library. 
+Using FlashLib in an FRC Java Project is very simple and there can be several ways to do so. 
 
 ### Preperations
 
