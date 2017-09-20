@@ -2,6 +2,7 @@
 In this wiki we will be reviewing the FlashLib library - its features and functionalities, advanteges and disadvanteges;  and learn about robot development.
 
 - [Introduction](#introduction)
+- [Getting Started](#getting-started)
 
 ## Intoduction
 FlashLib is a robotics software development library for Java and C++. It provides various tools and features for developers, making the creation of robotics solutions much easier. 
