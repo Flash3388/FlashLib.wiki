@@ -53,7 +53,7 @@ You can read more about it in [this](https://github.com/Flash3388/FlashLib/wiki/
 
 ### Communications Library
 
-Humans are considered social creatures, but robots to need to communicate. So when our robot software need to communicate with a remote software, we need to create something to send and receive data as well as manage the data accordingly. Instead of always needing to do so, FlashLib introduces the Communication Management System which allows users to communicate with remote softwares and easily manage incomming data on both sides. 
+Humans are considered social creatures and like them, robots need to communicate too. So when our robot software need to communicate with a remote software, we need to create something to send and receive data as well as manage the data accordingly. Instead of always needing to do so, FlashLib introduces the Communication Management System which allows users to communicate with remote softwares and easily manage incomming data on both sides. 
 
 Check out the systems [wiki page](https://github.com/Flash3388/FlashLib/wiki/Communication-Management-System) for more information.
 
