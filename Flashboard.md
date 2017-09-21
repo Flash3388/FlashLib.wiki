@@ -42,21 +42,6 @@ The line indicates the center of the frame. The dot indicates the analysis cente
 View Mode in Threshold:
 ![Vision-BI](http://i.imgur.com/aJQnT6w.png)
 
-### Loading Window
-
-![Load Window](http://i.imgur.com/ZmzYIBg.png)
-
-The loading window shows existing files in "data/saves" folder and allows to select a vision parameters file from them to load.
-It is possible to manually enter an absolute file path to the path field, but it is not recommanded.
-
-### Saving Window
-
-![Save Window](http://i.imgur.com/JIxHCtw.png)
-
-The saving window saves vision parameters into the "data/saves" folder. The current parameter is the one to be saved.
-You can select existing files to override, or change the name of the current file in the path field.
-It is possible to manually enter an absolute file path to the path field, but it is not recommanded.
-
 ### Vision Editor Window
 
 ![Vision Editor Window](http://i.imgur.com/nJvkxbm.png)
