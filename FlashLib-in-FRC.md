@@ -90,19 +90,39 @@ To fully use FlashLib, ignoring most WPILib features, follow the next steps:
 * Delete the contents of the created `Robot` class
 * Extend `IterativeFRCRobot` instead of `SampleRobot`
 
-`IterativeFRCRobot` is the base for an iterative robot fully using FlashLib. The base automatically initializes FlashLib according to given parameters and runs a control loop similar to `IterativeRobot` provided by WPILib. When extending this class you must implement the following methods:
-* `preInit`: This method is called before initializing FlashLib and receives an instance of `RobotInitializer`. This class holds variables which provide data about the initialization of FlashLib. A default empty implementation is provided for this method so implementing this method is a choice.
-* `initRobot`: called after FlashLib was initialized. Here you should initialize your robot and systems.
-* `disabledInit`: called when the control loop enters `disabled` mode. Use to initialize your robot systems to `disabled` mode.
-* `disabledPeriodic`: called while the robot is in `disabled` mode every ~10 ms after the scheduler has run.
-* `teleopInit`: called when the control loop enters `teleop` mode. Use to initialize your robot systems to `teleop` mode.
-* `teleopPeriodic`: called while the robot is in `teleop` mode every ~10 ms after the scheduler has run.
-* `autonomousInit`: called when the control loop enters `autonomous` mode. Use to initialize your robot systems to `autonomous` mode.
-* `autonomousPeriodic`: called while the robot is in `autonomous` mode every ~10 ms after the scheduler has run.
-* `testInit`: called when the control loop enters `test` mode. Use to initialize your robot systems to `test` mode. A default empty implementation is provided for this method so implementing this method is a choice.
-* `testPeriodic`: called while the robot is in `test` mode every ~10 ms after the scheduler has run. A default empty implementation is provided for this method so implementing this method is a choice.
+IterativeFRCRobot provides the recommended base for FRC robots using FlashLib's robot framework.
+This base provides a similar robot loop to WPILib's `IterativeRobot`
+and FlashLib's `IterativeRobot`.
 
-Each time the robot loop has switched control mode (disabled, autonomous, teleop, test), the scheduler removes all `Actions` currently executing.
-An important feature of `IterativeFRCRobot` is power tracking. While running, the robot loop tracks the power status in the PDP. If the voltage is too low, the current draw is too high or a brownout is detected, data will be logged into a power log allowing users to track power issues. It is possible to set the voltage and current draw thresholds in `preInit`. It is also possible to set whether or not to track power problems in in `preInit`.
+The control loop divides each operation mode into two types
+- init: initialization of the operation mode
+- periodic: execution of the operation mode
+
+`init` is called every time the robot enters a new mode. `periodic` is called every ~10ms while the robot
+is in the operation mode.
+
+When extending this class, it is necessary to implement:
+- `initRobot`: initialization of robot systems
+- `disabledInit`: initialization for disabled mode
+- `disabledPeriodic`: execution of disabled mode
+- `autonomousInit`}: initialization for autonomous operation mode 
+- `autonomousPeriodic`: execution of a autonomous operation mode
+- `teleopInit`: initialization for teleop operation mode 
+- `teleopPeriodic`: execution of a teleop operation mode
+
+`initRobot` is called after FlashLib systems finished initialization and are ready to be used.
+Use this to initialize robot systems.
+`testInit` and `testPeriodic` are provided for FRC's test mode. They have a default empty 
+implementation and can be overridden if necessary.
+
+This class provides custom initialization. When the robot is initializing, `preInit`
+is called for custom initialization. The passed object, `RobotInitializer` provides variables whose
+values are used to initialize FlashLib and control loop operations.
+
+FlashLib's scheduling system is updated by the control loop to allow operation of that system. While the robot
+is operational, the scheduler is operational, insuring correct operation of that system. When operation modes change, all `Action` objects are interrupted so that unwanted execution will not remain and cause issues. In
+addition, when in disabled mode the scheduling enters tasks only mode, so `Action` objects are not executed, but `Runnable` objects are.
+
+`IterativeFRCRobot` provides a power tracking feature, allowing users to log problems with the robot's power supply if necessary. If enabled, the PDP is checked periodically and data is logged into a power log if needed. This data includes a voltage drop bellow a certain level or current draw above a certain level.
 
 For examples on using `IterativeFRCRobot` please refer to the examples folder.
