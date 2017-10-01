@@ -39,7 +39,44 @@ Using FlashLib in an FRC Java Project is very simple and there can be several wa
 
 ### Preperations
 
-First it is required to build the library (or use downloaded binaries) and copy `flashlib.jar` to the wpilib user libraries folder under `{your user}/wpilib/user/java/lib`. Once there, FlashLib will be automatically imported when a new project is created and automatically deployed to the RoboRio with the robot project.
+First it is required to build the library (or use downloaded binaries) and copy `flashlib.jar` to the wpilib user libraries folder under `{your.user}/wpilib/user/java/lib`. Once there, FlashLib will be automatically imported when a new project is created and automatically deployed to the RoboRIO with the robot project. 
+
+To update flashlib, simply replace the jar file in the `lib` folder with the new jar file. You may need to refresh your projects for the changes to take place, if so: right click on each project and press `refresh`. 
+
+#### Sources and Javadoc
+
+When built, FlashLib generates a sources jar (`flashlib-sources.jar`) and a Javadoc jar (`flashlib-javadoc.jar`). To have access to each when creating you robot code, it is necessary to set them up in Eclipse. 
+
+To start, create a `flashlib` folder under `{your.user}/wpilib/user/java/`. Place both jar files in this folder. Using this will allow to easily update the files if necessary.
+
+We will need to link those jars to our flashlib library in Eclipse.
+
+First, we need to create a classpath variable to the folder we just created:
+- Now open Eclipse, go to `Window` -> `Preferences`. 
+- Go to `Java` -> `Build Path` -> `Classpath Variables`.
+- Click `New`.
+- Choose an appropriate name, like `flashlib` and set it in the name field
+- Click on `Folder` and navigate to flashlib folder we created and click `OK`.
+- Click `OK` on the variable creation window.
+- Click `Apply` or `Apply and Close` and close the preferences window if necessary.
+
+Now we need to link the files:
+- Go to an FRC robot project in your Package Explorer, or create one if necessary.
+- Expand `Referenced Libraries`.
+- Find the FlashLib entry under it and right-click -> `Properties`.
+- Go to `Java Source Attachment`
+- Click on `Variable` and choose the classpath variable we just created
+- Click on `Extension` and choose the sources jar.
+- Click on `Apply`
+- Go to `Javadoc Location`
+- Choose `Javadoc in archive`
+- Click on `Browse` and navigate to the Javadoc jar.
+- Click on `Validate`. A window will popup, if it says the location is most likely valid than you're good,
+otherwise you must have made a mistake. If so, Repeat the steps from the start to make sure everything is okay.
+- Click on `Apply`.
+- Close the window.
+
+Now you have linked the javadoc and sources files to the library and can view sources and documentation. You may need to refresh your projects for the changes to take place, if so: right click on each project and press `refresh`. 
 
 ### Choosing Appropriate Project
 
@@ -69,5 +106,3 @@ Each time the robot loop has switched control mode (disabled, autonomous, teleop
 An important feature of `IterativeFRCRobot` is power tracking. While running, the robot loop tracks the power status in the PDP. If the voltage is too low, the current draw is too high or a brownout is detected, data will be logged into a power log allowing users to track power issues. It is possible to set the voltage and current draw thresholds in `preInit`. It is also possible to set whether or not to track power problems in in `preInit`.
 
 For examples on using `IterativeFRCRobot` please refer to the examples folder.
-
-User wishing for a simpler base for a FRC robots, can extend the `SimpleIterativeFRCRobot` class instead. This base doesn't provide customized initialization or power logging like `IterativeFRCRobot` and has only a simple robot loop. FlashLib is initialized for basic FRC usage, meaning that Flashboard isn't initialized. Users can initialize it manually if they wish.
