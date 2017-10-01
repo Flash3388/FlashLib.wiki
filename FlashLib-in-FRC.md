@@ -90,13 +90,13 @@ To fully use FlashLib, ignoring most WPILib features, follow the next steps:
 * Delete the contents of the created `Robot` class
 * Extend `IterativeFRCRobot` instead of `SampleRobot`
 
-IterativeFRCRobot provides the recommended base for FRC robots using FlashLib's robot framework.
+`IterativeFRCRobot` provides the recommended base for FRC robots using FlashLib's robot framework.
 This base provides a similar robot loop to WPILib's `IterativeRobot`
 and FlashLib's `IterativeRobot`.
 
 The control loop divides each operation mode into two types
-- init: initialization of the operation mode
-- periodic: execution of the operation mode
+- `init`: initialization of the operation mode
+- `periodic`: execution of the operation mode
 
 `init` is called every time the robot enters a new mode. `periodic` is called every ~10ms while the robot
 is in the operation mode.
