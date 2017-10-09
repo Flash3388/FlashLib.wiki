@@ -5,8 +5,6 @@ From the start, FlashLib was meant to support FRC teams, but was never intended 
 FlashLib was built with the concept of abstraction, allowing user to use it anywhere including in FRC. We already provided
 implementations of the library for FRC, but it is still possible to provide custom implementations. 
 
-Note that when using FlashLib with FRC robot, it is important to avoid the `edu.flash3388.flashlib.robot.sbc` package. This package was intended for non-FRC robots only. All FRC-only code can be found under `edu.flash3388.flashlib.robot.frc`.
-
 ## WPILib Integration
 
 To allow teams to use both WPILib and FlashLib, we designed the library to function in individual parts, so that it is possible to use only a part of FlashLib. That means that systems provided by both libraries won't intersect, but rather allow users to choose which of the two they wish to use.
