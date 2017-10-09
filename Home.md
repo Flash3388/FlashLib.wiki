@@ -2,6 +2,7 @@
 In this wiki we will be reviewing the FlashLib library - its features and functionalities, advanteges and disadvanteges;  and learn about robot development.
 
 - [Introduction](#introduction)
+- [Features](#features)
 - [Getting Started](#getting-started)
 
 ## Intoduction
@@ -11,7 +12,7 @@ Initially, FlashLib was developed specifically for use in the FIRST Robotics Com
 
 FlashLib is an open-source library. Our main aim for the library is community development, and as such, we welcome anyone who wants to contribute. We have several guidlines for contibution, which were placed to avoid misunderstandings or some other issues. The guidlines are specified in [CONTRIBUTING.md](https://github.com/Flash3388/FlashLib/blob/master/CONTRIBUTING.md). In addition, we use a [BSD license](https://opensource.org/licenses/BSD-3-Clause) and hence FlashLib is free for both academic and commercial use. 
 
-## FlashLib Features
+## Features
 
 FlashLib provides a lot of features for users, some can even be used for non-robot projects.
 
