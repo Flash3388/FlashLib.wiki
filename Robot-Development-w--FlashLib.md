@@ -71,3 +71,103 @@ Manually controlling a robot can be difficult (from experience) and to perform c
 Flashboard is a smart dashboard software which provides that and more. 
 
 You can read all about it [here](https://github.com/Flash3388/FlashLib/wiki/Flashboard).
+
+## Getting Started
+
+### Prepering the IDE
+
+Before we can start creating our software, we need to add FlashLib to the development environment we are using. Start by downloading the latest FlashLib release binaries. You will find 3 files of interest:
+- `flashlib.jar`: The flashlib library. This JAR archive is the necessary file for using the library.
+- `flashlib-sources.jar`: The sources archive. Contains FlashLib source files and not necessary for using FlashLib, just recommanded. 
+- `flashlib-javadoc.jar`: The Javadoc archive. Contains FlashLib Javadoc files and not necessary for using FlashLib, just recommanded. 
+
+We recommend creating a specific folder where FlashLib files will be placed, just for organization.
+
+We now need to create a User Library in our IDE for FlashLib. This will allow us to easily use FlashLib in multiple projects. Depending on your IDE, this step will differ. 
+
+#### Eclipse
+
+#### Intellij IDEA
+
+#### NetBeans
+
+### Creating a Project
+
+Now we can create a project for our robot. We can use a simple Java project, all we need is to import our FlashLib user library and create a main robot file.
+
+#### Eclipse
+
+#### Intellij IDEA
+
+#### NetBeans
+
+### Creating the Main Robot Class
+
+The project is ready for use, so now we need to create the main robot class. This class will be the center of our robot, here we will integrate all the robot systems and run everything. Create a package for the main class file, the name does not affect the robot, so choose an appropriate name. Then create a class file in the package (not with the `main` method), we recommend calling it `Robot`.
+
+#### Eclipse
+
+#### Intellij IDEA
+
+#### NetBeans
+
+### Choosing a Robot Base
+
+With the main robot class ready, all that we need to do is choose a base for our class which the main class will extend.
+A robot base contains the `main` method and is responsible for initialization of background operations and the robot operation loop.
+
+#### `RobotBase`
+
+`RobotBase` is the most basic base for robots. All other robots bases should extend this base. Here initialization and shutdown of the robot is handled. This class contains the robot's main method which should be called when 
+starting the robot software. When the robot is started, the user implementation of this class is initialized,
+robot and FlashLib systems are initialized and user robot code is then started by calling `robotMain()`.
+When the JVM enters shutdown, this class uses a shutdown hook to perform ordered robot shutdown and will
+allow custom user shutdown by calling `robotShutdown()`.
+
+`RobotBase` has initialization parameters. To allow user customization, it is possible to override `configInit(RobotInitializer)` and customize initialization parameters. This method receives a `RobotIntializer` object
+which holds different variables, each affects initialization. This method has a default implementation that does nothing, so implement it only when custom initialization is wanted.
+
+Using `RobotBase` is not recommended because it is very basic and doesn't provide a robot control loop. Instead, extend one of the following bases, each an extension of `RobotBase:
+
+#### `SimpleRobot` 
+
+A simple robot base, provides a control loop which calls a method when entering an operation mode.
+
+The control loop tracks operation mode data and calls user methods accordingly. When in disabled
+mode, `disabled()` is called and allows user operations in disabled mode. When in any other mode,
+`onMode(int)` is called and the current mode value is passed, allowing user operations for that mode.
+Those methods are called only once when in the operation mode. So if they finish execution before the mode is
+finished, not further user code will be executed for that mode. If mode was changed and user code did not
+finished and the methods did not return, this will disrupt robot operations.
+
+This class provides extended custom initialization. When the robot is initializing, `preInit(SimpleRobotInitializer)`
+is called for custom initialization. The passed object, `SimpleRobotInitializer` is an extension
+of `RobotInitializer` which adds additional initialization options.
+
+Before the control loop starts, `robotInit()` is called. In here initialization of robot systems should be done.
+When the robot enters shutdown mode `robotFree()` is called to allow user shutdown operations.
+
+#### `IterativeRobot`
+
+An extended robot base, provides a complex control loop with easier control over operations.
+
+The control loop divides each operation mode into two types:
+- init: initialization of the operation mode
+- periodic: execution of the operation mode
+`init` is called every time the robot enters a new mode. `periodic` is called every ~10ms while the robot is in the operation mode.
+
+When the robot enters disabled mode, `disabledInit()` is called at the beginning and them every ~10ms or so `disabledPeriodic()` is called. When in any other mode `modeInit(int)` is called and the mode value is passed and then every ~10ms or so `modePeriodic(int)` is called and the mode value is passed. 
+
+This class provides extended custom initialization. When the robot is initializing, `preInit(IterativeRobotInitializer)`
+is called for custom initialization. The passed object, `IterativeRobotInitializer` is an extension
+of `RobotInitializer` which adds additional initialization options.
+
+Before the control loop starts, `robotInit()` is called. In here initialization of robot systems should be done. When the robot enters shutdown mode `robotFree()` is called to allow user shutdown operations.
+
+While the control loop is running, FlashLib's scheduling system is active allowing usage of it. When in `disabled` the `Scheduler` runs only `Runnable` objects and when in other modes both `Runnable` and `Action` objects are executed. When the robot switches operation modes, all `Action` objects are interrupted and stop running.
+
+In addition, the control loop uses the motor safety feature of FlashLib to insure correct motor operations. 
+
+### Creating the Robot Code
+
+After choosing the robot base, extend the class with you main robot class and implement all necessary methods. Now we can start working on the robot software. 
