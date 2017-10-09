@@ -227,7 +227,7 @@ It is possible to add this control by calling `Flashboard.putLabel(name, source)
 
 The direction indicator is a type of graphic display control which shows a value between 0 and 360. 
 
-IMAGE
+![direction indicator](https://i.imgur.com/ZpJYivL.png)
 
 The control class is `FlashboardDirectionIndicator`. It receives a name and a `DoubleSource` object.
 The displayed value is updated automatically and received by calling `get` from the given source object.
@@ -251,7 +251,8 @@ The XY Chart control shows a graph with 2 variables: Y and X. There are 2 graph 
 - Line: a standard graph
 - Area: marks the area between the graph line and the X axis.
 
-IMAGE LINE
+![line chart](https://i.imgur.com/yG4sDTT.png)
+
 IMAGE AREA
 
 The `FlashboardXYChart` control receives a name, a `FlashboardXYChart.ChartType` object, two `DoubleSource` objects (x, y) and minimum and maximum values for the X and Y axes.
@@ -268,7 +269,7 @@ It is possible to add this control by calling `Flashboard.putLineChart(name, sou
 
 Bar chart is a graphical display control which shows a graph for a single variable. A bar chart can show multiple graph series, each has a single variable and all are displayed next to each other.
 
-IMAGE
+![bar chart](https://i.imgur.com/cuMDJIJ.png)
 
 `FlashboardBarChart` receives the chart name and minimum and maximum values. To add a chart series, call `addSeries` and pass it the series name and a `DoubleSource` object which returns the values to display. The displayed value is updated automatically and received by calling `get` from the given source object.
 
