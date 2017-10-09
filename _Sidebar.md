@@ -1,7 +1,6 @@
 - [Home](https://github.com/Flash3388/FlashLib/wiki)
   - [Robot Development w/ FlashLib](https://github.com/Flash3388/FlashLib/wiki/Robot-Development-w--FlashLib)
-    - [FlashLib Features](https://github.com/Flash3388/FlashLib/wiki/Robot-Development-w--FlashLib#flashlib-features)
-    - [Robot Control](https://github.com/Flash3388/FlashLib/wiki/Robot-Development-w--FlashLib#robot-control-1)
+    - [Robot Control](https://github.com/Flash3388/FlashLib/wiki/Robot-Development-w--FlashLib#robot-control)
     - [Getting Started](https://github.com/Flash3388/FlashLib/wiki/Robot-Development-w--FlashLib#getting-started)
   - [FlashLib in FRC](https://github.com/Flash3388/FlashLib/wiki/FlashLib-in-FRC)
     - [WPILib Integration](https://github.com/Flash3388/FlashLib/wiki/FlashLib-in-FRC#wpilib-integration)
