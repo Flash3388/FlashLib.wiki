@@ -184,6 +184,22 @@ on a robot and attach them to the Flashboard.
 
 When using PID loops, it is recommanded to use the PID tuner provided to appropriatlly tune the loop for maximal performance.
 
+### HID Control Window
+
+![HID Window](https://i.imgur.com/4HjUJl6.png)
+
+The HID control window shows data about controllers and joysticks connected to the computer. The window can show up to 6 HIDs, each numbered from 0 to 5.
+
+### Mode Selector Window
+
+![Mode Selector Window](https://i.imgur.com/Lu7fzGi.png)
+
+The mode selector window allows control over robot operation modes. Users can manually define operation modes and select them. By default, there is a `disabled` mode. To switch modes, simply select the mode and press the `enable` button. To switch to `disabled` mode, press the `disable` button.
+
+Operation modes are loaded from a file on startup and saved into a file on shutdown. So defined modes remain between each run.
+
+This window controls the Mode Selector Control.
+
 ### Properties Window
 
 ![Props Window](http://i.imgur.com/bSjeKRu.png)
@@ -238,7 +254,7 @@ It is possible to add this control by calling `Flashboard.putDirectionIndicator(
 
 The boolean indicator is a type of graphic display control which shows a boolean value. 
 
-IMAGE
+![boolean indicator](https://i.imgur.com/za5y1AH.png)
 
 The control class is `FlashboardBooleanIndicator`. It receives a name and a `BooleanSource` object.
 The displayed value is updated automatically and received by calling `get` from the given source object.
@@ -253,7 +269,7 @@ The XY Chart control shows a graph with 2 variables: Y and X. There are 2 graph 
 
 ![line chart](https://i.imgur.com/yG4sDTT.png)
 
-IMAGE AREA
+![area chart](https://i.imgur.com/WREpcGJ.png)
 
 The `FlashboardXYChart` control receives a name, a `FlashboardXYChart.ChartType` object, two `DoubleSource` objects (x, y) and minimum and maximum values for the X and Y axes.
 
@@ -301,12 +317,6 @@ To get the current selected object, call `getSelected()`. It is also an option t
 
 It is possible to add this control by calling `Flashboard.putChooser(name, options)` and pass it the name and options to attach. This method returns the `FlashboardChooser` object attached to the flashboard.
 
-### DashboardCamViewSelector
-
-A camera view selector for the Flashboard camera view. Presented as a combo box.
-
-![CamView](http://i.imgur.com/rukWZld.png)
-
 ### Input Field
 
 An input field for string, boolean or double values which is a type of input control. The field can receive inputs from users and send them to robot or receive inputs from the robot and send to the flashboard.
@@ -338,28 +348,64 @@ It is possible to add this control by calling `Flashboard.putSlider(name, prop, 
 
 A check box is a type of input control for boolean values. The control value can be changed from the robot or from the flashboard by a user.
 
-IMAGE
+![check box](https://i.imgur.com/it8QsXd.png)
 
 The `FlashboardCheckBox` class receives a name and a `BooleanProperty` object. To set the value from the robot, call the `set` method of the given property object. To get the value, call `get` method of the property object. The displayed value is updated automatically and received by calling `get` from the given property object.
 
 It is possible to add this control by calling `Flashboard.putCheckBox(name, prop)` and pass it the name and value property object. This method returns the `FlashboardCheckBox` object attached to the flashboard.
 
-### EmergencyStopControl
+### Emergency Stop
 
 Control for the Emergency Stop function. Should not be created and attached manually, since it is automatically attached.
 
 ![Estop](http://i.imgur.com/1ZO03rm.png)
 
-### SendableLog
+### Remote Log
 
-Control for a log. Sends real-time log info. Logs are shown in a different window: LogWindow. The main FlashLib log is added automatically, as well as the power log.
+A control for the flashlib `Log` class which sends the log data to the flashboard. The sent data is shown in the log window.
 
-![Log Window](http://i.imgur.com/PHwlGad.png)
+The control class is `FlashboardRemoteLog` and receives a log object. To direct logging data, a `LogListener` object is added to the given log object which sends the data to flashboard.
 
-### Tester and TesterMotor
+To add this control, create an instance of the control class and pass it to `Flashboard.attach(Sendable)`.
 
-The Tester is used to track motor data from the Flashboard. Each Tester can hold multiple motors which are wrapped in TesterMotor each. Each motor automatically shows speed data which is received from the speed controller's "get" method. If possible (the controller implements ModableMotor), data about brake mode is shown. To show additional data, it is required to attach a data source.
+### Motor Tester
 
-It is possible to use multiple Tester objects.
+The motor tester control is used for tracking motor data during operation. Each control can show data from a several motors. The data is displayed in the motor tester window.
 
-![Motor Tester Window](http://i.imgur.com/HC3NnHt.png)
+The control class is `FlashboardMotorTester` which receives a name. A motor is represented by a `FlashboardMotorTester.TesterMotor` object and can be added by calling `addMotor` from a tester object. 
+
+Each `FlashboardMotorTester.TesterMotor` can show data about its current value. It is also possible to show motor voltage data or current data by adding `DoubleSource` objects to the tester motor object.
+
+To add this control, create an instance of the control class and pass it to `Flashboard.attach(Sendable)`.
+
+### PID Tuner
+
+The PID tuner control is used to track and modify PID controller values during operation. Data is displayed in the PID Tuner window.
+
+The `FlashboardPIDTuner` class receives a name, `DoubleProperty` objects for the PID constants (P, I, D, F), `DoubleProperty` object for the setpoint and a `PIDSource` object for the current system output value.
+
+The PID setpoint or loop constants can be edited from the PID tuner window.
+
+To add this control, create an instance of the control class and pass it to `Flashboard.attach(Sendable)`.
+
+### Mode Selector
+
+The mode selector control allows selection of operation mode for the robot. There should be a maximum of one control of this type and it can be viewed on the Mode Selector window. The mode selector is controlled by the window.
+
+`FlashboardModeSelectorControl` class retreives data from the mode selector. Do not use this class directly, instead use the `FlashboardModeSelector` class in `edu.flash3388.flashlib.robot` which implements `ModeSelector`.
+
+### HID Control
+
+The HID control reads controllers data and sends it to the robot. There should be a maximum of one control of this type and it can be viewed on the HID Control window.
+
+`FlashboardHIDControl` class retreives data from the HID control. Do not use this class directly, instead use the `FlashboardHIDInterface` class in `edu.flash3388.flashlib.robot` which implements `HIDInterface`.
+
+### PDP
+
+The PDP control shows data from an FRC Power Distribution Panel during operation. Data can be viewed in the PDP window.
+
+The control class is `PDP` and is located under `edu.flash3388.flashlib.robot.frc`. This class uses the WPILib `PowerDistributionPanel` class to access the PDP data and send it.
+
+If using an FRC robot initialization, PDP 0 is added by default to flashboard.
+
+To add this control, create an instance of the control class and pass it to `Flashboard.attach(Sendable)`.
