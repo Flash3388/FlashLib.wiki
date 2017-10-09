@@ -313,7 +313,7 @@ This control can be used from the class `FlashboardChooser<T>` which is a generi
 
 Each option is represented by the `FlashboardChooser.Option<T>` class. Options can be added by calling `addOption` and its overloads. There can also be a default option which is selected immediately and set by `addDefault`. 
 
-To get the current selected object, call `getSelected()`. It is also an option to use the `selectedValueProperty()` and get a `Property<T>` object which can get the value. Setting the value is not recommended using the property. To set the current selected value, use `select` and pass an index to select.
+To get the current selected object, call `getSelected()`. It is also an option to use the `selectedValueProperty()` and get a `Property<T>` object which can get the value. To set the current selected value, use `select` and pass an index to select.
 
 It is possible to add this control by calling `Flashboard.putChooser(name, options)` and pass it the name and options to attach. This method returns the `FlashboardChooser` object attached to the flashboard.
 
@@ -392,13 +392,13 @@ To add this control, create an instance of the control class and pass it to `Fla
 
 The mode selector control allows selection of operation mode for the robot. There should be a maximum of one control of this type and it can be viewed on the Mode Selector window. The mode selector is controlled by the window.
 
-`FlashboardModeSelectorControl` class retreives data from the mode selector. Do not use this class directly, instead use the `FlashboardModeSelector` class in `edu.flash3388.flashlib.robot` which implements `ModeSelector`.
+`FlashboardModeSelectorControl` class retreives data from the mode selector. This class is a singelton, and if the singleton is initialized when `Flashboard.start()` is called, it is added to flashboard automatically. To get the instance, call `getInstance()`, if an instance does not exits, it is created. Do not use this class directly, instead use the `FlashboardModeSelector` class in `edu.flash3388.flashlib.robot` which implements `ModeSelector`.
 
 ### HID Control
 
 The HID control reads controllers data and sends it to the robot. There should be a maximum of one control of this type and it can be viewed on the HID Control window.
 
-`FlashboardHIDControl` class retreives data from the HID control. Do not use this class directly, instead use the `FlashboardHIDInterface` class in `edu.flash3388.flashlib.robot` which implements `HIDInterface`.
+`FlashboardHIDControl` class retreives data from the HID control. This class is a singelton, and if the singleton is initialized when `Flashboard.start()` is called, it is added to flashboard automatically. To get the instance, call `getInstance()`, if an instance does not exits, it is created. Do not use this class directly, instead use the `FlashboardHIDInterface` class in `edu.flash3388.flashlib.robot` which implements `HIDInterface`.
 
 ### PDP
 
