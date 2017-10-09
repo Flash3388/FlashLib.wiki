@@ -23,7 +23,7 @@
     - [FlashUtil](https://github.com/Flash3388/FlashLib/wiki/Utilities-Package#flashutil)
     - [Log](https://github.com/Flash3388/FlashLib/wiki/Utilities-Package#log)
     - [Beans Package](https://github.com/Flash3388/FlashLib/wiki/Utilities-Package#beans-package)
-    - [ConstantsHandler](https://github.com/Flash3388/FlashLib/wiki/Utilities-Package#constantshandler)
+    - [PropertyHandler](https://github.com/Flash3388/FlashLib/wiki/Utilities-Package#propertyhandler)
   - [Math Package](https://github.com/Flash3388/FlashLib/wiki/Math-Package)
     - [Mathf](https://github.com/Flash3388/FlashLib/wiki/Math-Package#mathf)
     - [Complex](https://github.com/Flash3388/FlashLib/wiki/Math-Package#complex)
