@@ -75,7 +75,7 @@ Before using flashboard control, it is necessary to initialize it. This can be d
 
 There are 5 initialization parameters:
 - `mode`: mode indicates to the control class whether to initialize only standard communication, only camera communication or both. 
-- `ipAddress`: the local ip address for the standard communications, or null to automatically detect. This is useful to insure that the currect local address is used in case of multiple network interfaces.
+- `ipAddress`: the local ip address for the standard communications, or `null` to automatically detect. This is useful to insure that the currect local address is used in case of multiple network interfaces.
 - `port`: local port for the standard communications.
 - `camport`: local port for the camera communications.
 - `tcp`: indicates whether the standard communications should use a TCP protocol or a UDP protocol for communications.
@@ -85,6 +85,20 @@ Once initialization is complete, users can start adding controls to the flashboa
 ### Controls
 
 Each flashboard control is represented by a class which extends the `Sendable` class. Those can be attached to the Flashboard by calling `Flashboard.attach(Sendable)`. To use controls, make sure flashboard control was initialized for standard communication.
+
+### Vision Control
+
+Flashboard vision is controled using a `RemoteVision` object which can be accessed from `Flashboard.getVision()`. If flashboard standard communication was not initialized, this will return `null`. 
+
+The returned object is an implementation of FlashLib's `Vision` interface and allows starting, stopping, getting vision results, adding processing objects, etc.
+
+### Camera Server
+
+The Flashboard camera server can send data from one camera at any given time. It uses a `CameraServer` object for data sending and a `CameraView` object to allow multiple cameras. At any given time only one camera can send data, but it is possible to switch cameras when necessary.
+
+A camera must be an implementation of flashlib's `Camera` interface. To add the camera, it is needed to get the `CameraView` object and add the camera to it. It is then possible to set a `CameraViewSelector` object to the `CameraView` to control which camera sends images. 
+
+To get the `CameraView` object, call `Flashboard.getCameraView()`. If the camera server was not initialized, `null` is returned.
 
 ## User Interface
 
@@ -174,6 +188,8 @@ When using PID loops, it is recommanded to use the PID tuner provided to appropr
 
 ![Props Window](http://i.imgur.com/bSjeKRu.png)
 
+The properties viewer allows editing flashboard properties during run time.
+
 There are two properties windows which allow to edit Flashboard properties:
 - Edit Properties: Allows to edit the values of the existing properties.
 - Create Properties: Allows to create new properties.
@@ -186,45 +202,103 @@ The emergency stop function allows disabling of robot functions in a press of a 
 
 ## Controls
 
-Flashboard contains an array of controls that are ready for use. Each control provides different functions. There are input controls, label controls and more.
+Flashboard has several different controls which can be added by robot code and then displayed on the window. Each control is a class under `edu.flash3388.flashlib.flashboard` which extends the `Sendable` class from the communication library. Each control should have a name, those names are displayed with the controls and are necessary for identifing them on the dashboard.
 
-## Labels
+### Labels
 
-There are several types of labels which can be displayed on the flashboard. Each type allows for a different data type to be shown.
-
-### BooleanProperty
-
-A label for boolean data. Uses a boolean data source and automatically updates the data on the flashboard. Useful for indicating modes and boolean statuses. When the value is "false" the label is colored red, and when the value is "true" the text color is green. 
+Labels are a type of simple data display and show a string of data with the control name. Labels can display booleans, strings or numbers:
 
 ![StrProp](http://i.imgur.com/gq5xIxp.png)
 
-### DoubleProperty
-
-A label for double data. Uses a double data source and automatically updates the data on the flashboard. Useful for indicating sensor data.
+![StrProp](http://i.imgur.com/dI176He.png)
 
 ![DProp](http://i.imgur.com/qhP2Sv6.png)
 
-### StringProperty
+Labels are represented by the `FlashboardLabel` control class. This class has 3 constructors:
+- One receives a `BooleanSource` object for boolean data display.
+- Another receives a `StringSource` object for string data display.
+- The last receives a `DoubleSource` object for number data display.
 
-A label for string data. Uses a string data source and automatically updates the data on the flashboard. Useful for indicating string-based modes and statuses.
+The displayed value is updated automatically and received by calling `get` from the given source object.
 
-![StrProp](http://i.imgur.com/dI176He.png)
+It is possible to add this control by calling `Flashboard.putLabel(name, source)` and pass it the name and value source object. It has 3 overloads, one for each data type. Those methods returns the `FlashboardLabel` object attached to the flashboard.
 
-## User Input
+### Direction Indicator
 
-There are several different types of user inputs. Most provide input for similar data, but with a different input interface.
+The direction indicator is a type of graphic display control which shows a value between 0 and 360. 
 
-### DashboardButton
+IMAGE
 
-A button for executing Actions. When pressed, all attached Actions begin execution and the button is disabled. When all Actions finish execution, the button is enabled again.
+The control class is `FlashboardDirectionIndicator`. It receives a name and a `DoubleSource` object.
+The displayed value is updated automatically and received by calling `get` from the given source object.
+
+It is possible to add this control by calling `Flashboard.putDirectionIndicator(name, source)` and pass it the name and value source object. This method returns the `FlashboardDirectionIndicator` object attached to the flashboard.
+
+### Boolean Indicator
+
+The boolean indicator is a type of graphic display control which shows a boolean value. 
+
+IMAGE
+
+The control class is `FlashboardBooleanIndicator`. It receives a name and a `BooleanSource` object.
+The displayed value is updated automatically and received by calling `get` from the given source object.
+
+It is possible to add this control by calling `Flashboard.putBooleanIndicator(name, source)` and pass it the name and value source object. This method returns the `FlashboardBooleanIndicator` object attached to the flashboard.
+
+### XY Chart
+
+The XY Chart control shows a graph with 2 variables: Y and X. There are 2 graph types:
+- Line: a standard graph
+- Area: marks the area between the graph line and the X axis.
+
+IMAGE LINE
+IMAGE AREA
+
+The `FlashboardXYChart` control receives a name, a `FlashboardXYChart.ChartType` object, two `DoubleSource` objects (x, y) and minimum and maximum values for the X and Y axes.
+
+`FlashboardXYChart.ChartType` is an enum which holds the types of graph which can be shown. The options are either `Area` or `Line`.
+
+The axes data is updated automatically by calling the `get` method for the source objects given for the axes.
+
+The minimum and maximum values for each axis dectate what range of values is shown at any given time. If an axis value passes one of the boundaries, the boundaries are moved but the range of data remains the same. For example if we set a boundary of 0.0 to 10.0 for the X axis, and a value of 11.0 is received by the value source, then the new boundaries are 10.0 to 20.0.
+
+It is possible to add this control by calling `Flashboard.putLineChart(name, sourceX, sourceY, minX, maxX, minY, maxY)` for line char, or `Flashboard.putAreaChart(name, sourceX, sourceY, minX, maxX, minY, maxY)` for area chart, and pass them the name, value source objects and boundaries. Those methods returns the `FlashboardXYChart` object attached to the flashboard.
+
+### Bar Chart
+
+Bar chart is a graphical display control which shows a graph for a single variable. A bar chart can show multiple graph series, each has a single variable and all are displayed next to each other.
+
+IMAGE
+
+`FlashboardBarChart` receives the chart name and minimum and maximum values. To add a chart series, call `addSeries` and pass it the series name and a `DoubleSource` object which returns the values to display. The displayed value is updated automatically and received by calling `get` from the given source object.
+
+The value boundaries are static, so if a series value is not in the given boundaries, the chart will either appear full or empty, depending on whether the value is bigger than the maximum or smaller than the minimum.
+
+It is possible to add this control by calling `Flashboard.putBarChart(name, minY, maxY)` and pass it the name and value boundaries. This method returns the `FlashboardBarChart` object attached to the flashboard.
+
+### Button
+
+A button is a type of activatable control which can be displayed on flashboard. It is possible to instruct the button to start several `Action` objects when pressed. When the button is pressed, it will remain disabled until all attached `Action` objects finish running.
 
 ![Btn](http://i.imgur.com/IUgzpTI.png)
 
-### DashboardChooser
+The control class is `FlashboardButton` and it has a single constructor which receives the button name. This class has a `whenPressed` method which receives an `Action` objects and attaches it for activation when the button is pressed. It is possible to add multiple `Action` objects.
 
-A combo box. Allows selection of a single option out of several. Useful for autonomous selection.
+It is possible to add this control by calling `Flashboard.putButton(name, actions)` and pass it the name and actions to attach. This method returns the `FlashboardButton` object attached to the flashboard.
+
+### Combo Box
+
+A combo box which is a type of input control. It is possible to add this control options from which to select and then users can select which action to use.
 
 ![Chooser](http://i.imgur.com/Y5vWiAH.png)
+
+This control can be used from the class `FlashboardChooser<T>` which is a generic class. Each option is a combination of a name and a value. The name is shown on the flashboard, the value can only be accessed from the robot. The generic type is the class type of the value.
+
+Each option is represented by the `FlashboardChooser.Option<T>` class. Options can be added by calling `addOption` and its overloads. There can also be a default option which is selected immediately and set by `addDefault`. 
+
+To get the current selected object, call `getSelected()`. It is also an option to use the `selectedValueProperty()` and get a `Property<T>` object which can get the value. Setting the value is not recommended using the property. To set the current selected value, use `select` and pass an index to select.
+
+It is possible to add this control by calling `Flashboard.putChooser(name, options)` and pass it the name and options to attach. This method returns the `FlashboardChooser` object attached to the flashboard.
 
 ### DashboardCamViewSelector
 
@@ -232,27 +306,42 @@ A camera view selector for the Flashboard camera view. Presented as a combo box.
 
 ![CamView](http://i.imgur.com/rukWZld.png)
 
-### DashboardInput
+### Input Field
 
-An input field for string, boolean or double values. Interfaces directly with the ConstantsHandler and allows only a single type of data. Updated from both the Flashboard and the robot, in case the value was changed. Useful for remote parameter setting.
+An input field for string, boolean or double values which is a type of input control. The field can receive inputs from users and send them to robot or receive inputs from the robot and send to the flashboard.
 
 ![Input](http://i.imgur.com/v7QLwZ2.png)
 
-### DashboardSlider
+`FlashboardInput` receives a name and one of three properties:
+- `DoubleProperty` for double values input.
+- `BooleanProperty` for boolean values input.
+- `StringProperty` for string values input.
 
-An input slider for double values. Limits the data between a specific range. Interfaces directly with the ConstantsHandler and allows only a single type of data. Updated from both the Flashboard and the robot, in case the value was changed. Useful for filters and limited parameters.
+The code also insures that the inputed value is valid. To set the value from the robot, call the `set` method of the given property object. To get the value, call `get` method of the property object. The displayed value is updated automatically and received by calling `get` from the given property object.
+
+It is possible to add this control by calling `Flashboard.putInput(name, prop)` and pass it the name and value property object. It has 3 overloads, one for each data type. This method returns the `FlashboardInput` object attached to the flashboard.
+
+### Slider
+
+An input slider for double values which is a type of input control. The value is limited between 2 given boundaries. The slider also has a "tick" count, which indicates the minimum wanted value change. The slider value can be changed from the robot or by a user from the flashboard.
 
 ![Slider](http://i.imgur.com/sXl7KKM.png)
 
-## Special Controls
+`FlashboardSlider` receives a name, `DoubleProperty`, minimum and maximum value boundaries, and a tick count. Using the value boundaries and the given tick count, the minimum value change is calculated `(max - min)/tick_count`. So for boundaries of 0 to 1 and a tick count of 10, the minimum change value is 0.1. 
 
-Special controls cannot be classified as labels or input controls. They show data from specific sources. Some of those are shown in different windows.
+To set the value from the robot, call the `set` method of the given property object. To get the value, call `get` method of the property object. The displayed value is updated automatically and received by calling `get` from the given property object.
 
-### HIDSendable
+It is possible to add this control by calling `Flashboard.putSlider(name, prop, min, max, ticks)` and pass it the name, value property object, value boundaries and tick count. This method returns the `FlashboardSlider` object attached to the flashboard.
 
-Shows data from a controller or joystick. All built-in controller class already extend this Sendable and should be attached instead of creating a new instance. Data from axes and buttons are shown and updated in real-time.
+### Check Box
 
-![Hid](http://i.imgur.com/aGZtwKa.png)
+A check box is a type of input control for boolean values. The control value can be changed from the robot or from the flashboard by a user.
+
+IMAGE
+
+The `FlashboardCheckBox` class receives a name and a `BooleanProperty` object. To set the value from the robot, call the `set` method of the given property object. To get the value, call `get` method of the property object. The displayed value is updated automatically and received by calling `get` from the given property object.
+
+It is possible to add this control by calling `Flashboard.putCheckBox(name, prop)` and pass it the name and value property object. This method returns the `FlashboardCheckBox` object attached to the flashboard.
 
 ### EmergencyStopControl
 
