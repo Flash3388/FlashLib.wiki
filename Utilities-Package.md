@@ -68,9 +68,9 @@ Each property type has an exisiting implementation which uses a variable to stor
 * ObservableBooleanProperty: `SimpleObservableBooleanProperty`
 * ObservableStringProperty: `SimpleObservableStringProperty`
 
-## ConstantsHandler
+## PropertyHandler
 
-The `ConstantsHandler` class contains maps which store properties from the beans package. The class allows users to save and organize properties by name and different data types. In addition, it is possible to save and load properties from XML files, allowing for data transfer between runs. There are 3 data types which can be stored:
+The `PropertyHandler` class contains maps which store properties from the beans package. The class allows users to save and organize properties by name and different data types. In addition, it is possible to save and load properties from XML files, allowing for data transfer between runs. There are 3 data types which can be stored:
 * Boolean: using `BooleanProperty` from the beans package
 * Double: using `DoubleProperty` from the beans package
 * String: using `StringProperty` from the beans package
