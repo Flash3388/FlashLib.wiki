@@ -103,7 +103,7 @@ When extending this class, it is necessary to implement:
 - `initRobot`: initialization of robot systems
 - `disabledInit`: initialization for disabled mode
 - `disabledPeriodic`: execution of disabled mode
-- `autonomousInit`}: initialization for autonomous operation mode 
+- `autonomousInit`: initialization for autonomous operation mode 
 - `autonomousPeriodic`: execution of a autonomous operation mode
 - `teleopInit`: initialization for teleop operation mode 
 - `teleopPeriodic`: execution of a teleop operation mode
