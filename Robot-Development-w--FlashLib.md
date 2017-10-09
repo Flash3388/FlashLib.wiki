@@ -114,7 +114,7 @@ The project is ready for use, so now we need to create the main robot class. Thi
 ### Choosing a Robot Base
 
 With the main robot class ready, all that we need to do is choose a base for our class which the main class will extend.
-A robot base contains the `main` method and is responsible for initialization of background operations and the robot operation loop.
+A robot base contains the `main` method and is responsible for initialization of background operations and the robot operation loop. After choosing the robot base, extend the class with you main robot class and implement all necessary methods. Then we can start working on the robot software. 
 
 #### `RobotBase`
 
@@ -166,8 +166,4 @@ Before the control loop starts, `robotInit()` is called. In here initialization 
 
 While the control loop is running, FlashLib's scheduling system is active allowing usage of it. When in `disabled` the `Scheduler` runs only `Runnable` objects and when in other modes both `Runnable` and `Action` objects are executed. When the robot switches operation modes, all `Action` objects are interrupted and stop running.
 
-In addition, the control loop uses the motor safety feature of FlashLib to insure correct motor operations. 
-
-### Creating the Robot Code
-
-After choosing the robot base, extend the class with you main robot class and implement all necessary methods. Now we can start working on the robot software. 
+In addition, the control loop uses the motor safety feature of FlashLib to insure safe motor operations. 
