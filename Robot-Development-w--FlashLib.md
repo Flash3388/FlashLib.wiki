@@ -144,6 +144,26 @@ We now need to create a User Library in our IDE for FlashLib. This will allow us
 
 #### Eclipse
 
+- Go to `Window` -> `Preferences`.
+- Expend `Java` -> `Build Path` -> `User Libraries`.
+- Click `New`.
+- Name it `FlashLib` and click `OK`.
+- Select the library in the window with the name you just choose and click `Add External JARs`.
+- Navigate to the FlashLib JAR file `flashlib.jar`, select it and press `Open`.
+- Expend the library and then expend the JAR you just added.
+- Select `Source attachment` and click `Edit`.
+- Choose `External Location` and click `External File`.
+- Navigate to the sources JAR `flashlib-sources.jar`, select it and press `Open`.
+- Click `OK`
+- Select `Javadoc location` and click `Edit`.
+- Choose `Javadoc in archive`, `External File` and click `Browse` for `Archive path`.
+- Navigate to the Javadoc JAR `flashlib-javadoc.jar`, select it and press `Open`.
+- Click `Validate`, a dialog will open and it should say `Location is likely valid.`. If that
+is not the case, repeat the javadoc steps and make sure you have selected the correct file. If everything
+is ok, close the dialog.
+- Click `OK`.
+- The library is now ready, click `OK` on the prefernces window.
+
 #### Intellij IDEA
 
 #### NetBeans
@@ -154,6 +174,16 @@ Now we can create a project for our robot. We can use a simple Java project, all
 
 #### Eclipse
 
+- Go to `File` -> `New` `Java Project`.
+- Select a name for the project and location (if default location is not wanted).
+- Click `Next`.
+- Go to `Libraries` tab.
+- Click `Add Library`, select `User Library` and click `Next`.
+- Select the flashlib user library and any other wanted user library and click `Finish`.
+- Click `Finish`.
+
+The project is now ready in your workspace.
+
 #### Intellij IDEA
 
 #### NetBeans
@@ -163,6 +193,14 @@ Now we can create a project for our robot. We can use a simple Java project, all
 The project is ready for use, so now we need to create the main robot class. This class will be the center of our robot, here we will integrate all the robot systems and run everything. Create a package for the main class file, the name does not affect the robot, so choose an appropriate name. Then create a class file in the package (not with the `main` method), we recommend calling it `Robot`.
 
 #### Eclipse
+
+- Select the created project, expend it and right click on `src` folder.
+- Select `New` -> `Class`.
+- Enter a package name where the main class will be located under `Package`.
+- Enter a name for the main class under `Name`, we recommend `Robot`.
+- Click `Finish`.
+
+Now the main class is ready for use.
 
 #### Intellij IDEA
 
