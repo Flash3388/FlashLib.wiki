@@ -8,6 +8,8 @@ To help you get start, we will be reviewing what you can do with FlashLib and ho
 
 Before we start, FRC programmers should refer to the [FlashLib in FRC](https://github.com/Flash3388/FlashLib/wiki/FlashLib-in-FRC) page to learn about using FlashLib with FRC robots because here we will be mostly discussing FlashLib for non-FRC robots.
 
+Examples for robot code can be found here: [Examples->robot](https://github.com/Flash3388/FlashLib/tree/master/examples/java/robot).
+
 ## Robot Control
 
 Before starting with our robot software, we need to learn how our robot software is going to be managed and controlled. That is because planning and writing a robot software works a lot differently than applications for personal computers.
