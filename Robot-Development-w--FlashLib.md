@@ -10,9 +10,28 @@ Before we start, FRC programmers should refer to the [FlashLib in FRC](https://g
 
 ## Robot Control
 
-Before starting with our robot software, we need to learn how our robot software is going to be managed and controlled.
+Before starting with our robot software, we need to learn how our robot software is going to be managed and controlled. That is because planning and writing a robot software works a lot differently than applications for personal computers.
+
+### Main Class
 
 A robot software contains a main class, which is resposible for integrating all the robot code into a single manageable place. The class will contain the objects which control our electronics, or perform algorithms and methods which use those objects.
+
+### Robot Systems
+
+A robot is usually divided into systems, each responsible for performing different actions, and together they perform tasks. A system can be the robot's drive train, which includes the motors which move the robot. Another example can be an arm which is controlled by one or more actuators. All in all, a system is can be whatever we decide, as long as it makes sense.
+
+Because our robot is divided into systems, we would usually divide the software similarly. Although not a must, we recommend making each robot system a different class. Those classes will have properties which will include objects and variables for controlling the system, and methods which will allow us to control the system from our main robot class. Once ready, we would create one object for each system in our main class and control those systems from there.
+
+### Electronics
+
+Controlling a robot is basically controlling electronic devices on the robot which are connected to the robot computer. Those devices include actuators like motors or servos, as well as sensors like gyroscopes and ultrasonics. 
+
+To interact with those device our software needs to able to read and write into IO ports on the robot computer. There are several ways to do so:
+- Writing code which will interact with the IO ports. This can be a difficult task and requires knowledge in IO and maybe even low level development.
+- Using an external library. Chances are there is a library out there which already handles the interaction with IO ports for your platform, so it might be a better idea to find one and use it.
+- FlashLib HAL. FlashLib provides and Hardware Abstraction Layer for IO on multiple platforms. The HAL not only takes care of IO interaction, but also manages port usage making everything safer. Unfortunately, FlashLib can not provide HAL implementations for every platform in existance, so it is also possible to provide a custom implementation.
+
+Having a way to use IO ports is not the entire story, because we also need to know how to control each device with those ports. FlashLib provides several classes for device control, but manual creation might be necessary in some cases. To allow usage of those classes with any IO port interaction code, FlashLib uses interfaces for each port type. So when using a custom IO interction which is not included in FlashLib, simply implement those interfaces to use built-in control classes.
 
 ### Operation Modes
 
