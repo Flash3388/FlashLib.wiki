@@ -27,8 +27,8 @@
   - [Remote Control](https://github.com/Flash3388/FlashLib/wiki/Flashboard#remote-control)
   - [User Interface](https://github.com/Flash3388/FlashLib/wiki/Flashboard#user-interface)
   - [Controls](https://github.com/Flash3388/FlashLib/wiki/Flashboard#controls)
-[Hardware Abstraction Layer](https://github.com/Flash3388/FlashLib/wiki/Hardware-Abstraction-Layer)
 
+[Hardware Abstraction Layer](https://github.com/Flash3388/FlashLib/wiki/Hardware-Abstraction-Layer)
   - [Concept](https://github.com/Flash3388/FlashLib/wiki/Hardware-Abstraction-Layer#concept)
   - [Implementations](https://github.com/Flash3388/FlashLib/wiki/Hardware-Abstraction-Layer#implementations)
 
