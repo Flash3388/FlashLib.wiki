@@ -210,3 +210,29 @@ Now the main class is ready for use.
 
 With the main robot class ready, all that we need to do is choose a base for our class which the main class will extend.
 A robot base contains the `main` method and is responsible for initialization of background operations and the robot operation loop. After choosing the robot base, extend the class with you main robot class and implement all necessary methods. Then we can start working on the robot software. 
+
+In most cases we recommend using the `IterativeRobot` base. When using this base the main class would look similar to this:
+```Java
+public class Robot extends IterativeRobot{
+
+	@Override
+	protected void robotInit() {
+	}
+
+	@Override
+	protected void disabledInit() {
+	}
+	@Override
+	protected void disabledPeriodic() {
+	}
+
+	@Override
+	protected void modeInit(int mode) {
+	}
+	@Override
+	protected void modePeriodic(int mode) {
+	}
+}
+```
+
+The robot project is now ready.
