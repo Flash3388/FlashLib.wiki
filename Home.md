@@ -4,6 +4,7 @@ In this wiki we will be reviewing the FlashLib library - its features and functi
 - [Introduction](#introduction)
 - [Features](#features)
 - [Getting Started](#getting-started)
+- [Building](#building)
 
 ## Intoduction
 FlashLib is a robotics software development library for Java and C++. It provides various tools and features for developers, making the creation of robotics solutions much easier. 
@@ -81,3 +82,26 @@ You can read all about it [here](https://github.com/Flash3388/FlashLib/wiki/Flas
 To start developing robot software using FlashLib, please refer to [here](https://github.com/Flash3388/FlashLib/wiki/Robot-Development-w--FlashLib#flashlib-features).
 
 For FlashLib usage in FRC robots, read [this](https://github.com/Flash3388/FlashLib/wiki/FlashLib-in-FRC) page.
+
+## Building
+
+FlashLib uses version `4.1` of the Gradle build tool for building. It is not necessary to install it if not installed already, instead it is possible to use the gradle wrapper provided with the library. When using installed gradle, use the `gradle` command to use it. If using the wrapper, instead of the command use `gradlew.bat` in windows and `./gradlew` in linux.
+
+To build all of FlashLib, simply run `gradle build` (or `gradlew.bat build` / `./gradlew build`) in the root directory of the project. But, it is possible to build only parts of the library depending on which is wanted.
+
+### Flashlibj
+
+Flashlibj is the Java port of FlashLib and is located under the `flashlibj` folder. To build only this part, run `gradle :flashlibj:build` (or `gradlew.bat :flashlibj:build` / `./gradlew :flashlibj:build`) in the root directory of FlashLib. Binaries can be found under `build/libs`:
+- `flashlib.jar`: The main library file. In this archive all the compiled java files of FlashLib are located. To use FlashLib for Java, this Jar is necessary.
+- `flashlib-sources.jar`: The sources archive. Contains all the source files from FlashLib's Java port. It is possible to use this Jar with the main library in an IDE in order to view the library source files when coding, but it is only recommended.
+- `flashlib-javadoc.jar`: The Javdoc archive. Contains all the Javadic files from FlashLib's Java port. It is possible to use this Jar with the main library in an IDE in order to view the library documentation when coding, but it is only recommended.
+
+### Flashboard
+
+Flashboard is the dashboard software from FlashLib and is located under the `flashboard` folder. To build only this part, run `gradle :flashboard:build` (or `gradlew.bat :flashboard:build` / `./gradlew :flashboard:build`) in the root directory of FlashLib. Flashboard depends on Flashlibj and will compile its main Jar archive as well. Binaries can be found under `build/flashboard`, which is the distribution folder.
+
+To run flashboard, simply run the `run.bat` file on windows or `run` file on linux.
+
+### HAL
+
+HAL is the FlashLib Hardware Abstract Layer and is located under the `hal` folder. HAL is made up of several small parts, each is a different implementation of the layer. It is possible to build each layer separately by running `gradle :hal:impl_name:build` (or `gradlew.bat :hal:impl_name:build` / `./gradlew :hal:impl_name:build`) where `impl_name` is the name of the implementation to build (names are determined by the name of the folder which contains the implementation). Binaries for each implementation are located under `build/impl_name/libs/flashlib_hal`.   
