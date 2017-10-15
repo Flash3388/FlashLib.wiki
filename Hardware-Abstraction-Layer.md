@@ -28,7 +28,4 @@ Developed by BeagleBoard.org, BeagleBone Black is a cheap robotics platform. It 
 What makes the BeagleBone Black such a great platform is its PRUs. While the main processor runs the main robot code, 
 we can use the PRUs to perform real-time operations. Examples for such operations include real-time IO, real-time event responses, real-time calculations and more.
 
-The BeagleBone Black is provided with 2 implementations:
-
-- Basic implementations: A basic IO interaction which runs on the ARM processor. Uses a thread to perform time sensitive tasks, but cannot promise to perform them with accuracy.
-- PRU implementation: The recommended implementation, uses one of the on-board PRUs to perform all IO tasks. Interacts with the PRU from the ARM and tasks it with IO interactions as well as any other actions. Provides actual real-time accuracy and is preferable when working on sophisticated systems.
+The Beaglebone Black currently has one implementation: A basic IO manager which runs on the ARM processor. Uses a thread to perform time sensitive tasks, but cannot promise to perform them with accuracy. The actuall IO interation is done with the help of the [BBBIOlib](https://github.com/VegetableAvenger/BBBIOlib).
