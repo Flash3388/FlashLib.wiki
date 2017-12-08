@@ -1,4 +1,4 @@
-Release 1.2.0 focused on the non-FRC robot framework, making it the center of FlashLib. 
+Release 1.2.0 focuses on the non-FRC robot framework, making it the center of FlashLib. 
 
 1.2.0 introduces new features into FlashLib like the Hardware Abstraction Layer, and provides improvements of existing features. From this version FlashLib is ready to be fully deployed with non-FRC robotics applications.
 
