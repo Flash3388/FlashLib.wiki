@@ -1,5 +1,5 @@
 # Welcome to the FlashLib wiki!
-In this wiki we will be reviewing the FlashLib library - its features and functionalities, advanteges and disadvanteges;  and learn about robot development.
+In this wiki we will be reviewing the __FlashLib__ library - its features and functionalities, advanteges and disadvanteges;  and learn about robot development.
 
 - [Introduction](#introduction)
 - [Features](#features)
@@ -7,15 +7,15 @@ In this wiki we will be reviewing the FlashLib library - its features and functi
 - [Building](#building)
 
 ## Introduction
-FlashLib is a robotics software development library for Java and C++. It provides various tools and features for developers, making the creation of robotics solutions much easier. 
+__FlashLib__ is a robotics software development library for Java and C++. It provides various tools and features for developers, making the creation of robotics solutions much easier. 
 
-Initially, FlashLib was developed specifically for use in the FIRST Robotics Competition (FRC), but over time it has grown and can now provide the same services for non-FRC robots. 
+Initially, __FlashLib__ was developed specifically for use in the _FIRST_ Robotics Competition (_FRC_), but over time it has grown and can now provide the same services for non-_FRC_ robots. 
 
-FlashLib is an open-source library. Our main aim for the library is community development, and as such, we welcome anyone who wants to contribute. We have several guidelines for contibution, which were placed to avoid misunderstandings or some other issues. The guidlines are specified in [CONTRIBUTING.md](https://github.com/Flash3388/FlashLib/blob/master/CONTRIBUTING.md). In addition, we use a [BSD license](https://opensource.org/licenses/BSD-3-Clause) and hence FlashLib is free for both academic and commercial use. 
+__FlashLib__ is an open-source library. Our main aim for the library is community development, and as such, we welcome anyone who wants to contribute. We have several guidelines for contribution, which were placed to avoid misunderstandings or some other issues. The guidelines are specified in [CONTRIBUTING.md](https://github.com/Flash3388/FlashLib/blob/master/CONTRIBUTING.md). In addition, we use a [BSD license](https://opensource.org/licenses/BSD-3-Clause) and hence __FlashLib__ is free for both academic and commercial use. 
 
 ## Features
 
-FlashLib provides a lot of features for users, some can even be used for non-robot projects.
+__FlashLib__ provides a lot of features for users, some can even be used for non-robot projects.
 
 ### Robot Framework
 
@@ -33,11 +33,7 @@ Please refer to the [Robot Scheduling System](https://github.com/Flash3388/Flash
 
 #### Human Interface Devices 
 
-Sometimes manual control is wanted for the robot, and this too, is already taken care of. __FlashLib__ provides an HID package, filled with different types of controls and execution tasking. The actual retrieval of HID data is abstracted, so users can read data from controllers however they like.
-
-#### Sensors
-
-Like actuators, many sensors exist, so __FlashLib__ integrates sensors using abstract control. That way, any sensor can be used alongside __FlashLib__. In addition, several sensors are already implemented in __FlashLib__.
+Sometimes manual control is wanted for the robot, and this too, is already taken care of. __FlashLib__ provides an _HID_ package, filled with different types of controls and execution tasking. The actual retrieval of HID data is abstracted, so users can read data from controllers however they like.
 
 #### Control Algorithms
 
@@ -51,13 +47,11 @@ __FlashLib__ provides a build-in _PID_ controller, allowing users to control the
 
 Image processing is awesome. It copies the power of the human eyesight and allows our robot to collect more data from its surroundings. But, for all its merits, it is extremely difficult to code. So __FlashLib__ introduces the Dynamic Vision System which makes image processing a lot easier to execute and control.
 
-You can read [this](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System) wiki page for more information.
+You can read [this wiki page](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System) for more information.
 
 ## Getting Started
 
-To start developing robot software using __FlashLib__, please refer to [here](https://github.com/Flash3388/FlashLib/wiki/Robot-Development-w--FlashLib#flashlib-features).
-
-For __FlashLib__ usage in _FRC_ robots, read [this](https://github.com/Flash3388/FlashLib/wiki/FlashLib-in-FRC) page.
+To start developing robot software using __FlashLib__, please refer to [our guide](https://github.com/Flash3388/FlashLib/wiki/Robot-Development-w--FlashLib#flashlib-features).
 
 ## Building
 
