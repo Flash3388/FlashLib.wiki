@@ -8,6 +8,8 @@ __SLF4J__ is a popular logging facade for _Java_. It's logging interface `org.sl
 ### Implementation
 Because __SLF4J__ is a facade, it doesn't actually provide an implementation. __FlashLib__ uses a custom implementation based on the `java.util.logging.Logger`.
 
+Implementation code is located in the `com.flash3388.flashlib.util.logging` package.
+
 ## Usage
 Unlike standard use for __SLF4J__, __FlashLib__ prefers to regard loggers like any other class dependency, which means they are passed via the constructor of a class. You will notice that several classes in __FlashLib__ expects that.
 
