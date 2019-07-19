@@ -30,7 +30,7 @@ For example:
 Time time = ....
 long minutes = time.toUnit(TimeUnit.MINUTES).value();
 ```
-__**INVALID**__
+#### Invalid Time
 Instead of using `null` to represent an invalid time that was not set, similar to how time is set to a negative value when using primitives, The `Time` API supports _invalid_ time.
 
 To define time as invalid, use `Time time = Time.INVALID`. 
