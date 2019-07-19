@@ -1,19 +1,18 @@
 ### [Home](https://github.com/Flash3388/FlashLib/wiki)
 
-### Robot Development:
+### Features:
+- [Scheduling Operations with the Robot](https://github.com/Flash3388/FlashLib/wiki/Robot-Scheduling-System)
+- [Performing Vision](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System)
+- [Logging in FlashLib](https://github.com/Flash3388/FlashLib/wiki/Logging)
+- [Working with Time](https://github.com/Flash3388/FlashLib/wiki/Time-API)
 
+### Robot Development:
 - [Robot Development w/ FlashLib](https://github.com/Flash3388/FlashLib/wiki/Robot-Development-w--FlashLib)
    - [Robot Control](https://github.com/Flash3388/FlashLib/wiki/Robot-Development-w--FlashLib#robot-control)
    - [Getting Started](https://github.com/Flash3388/FlashLib/wiki/Robot-Development-w--FlashLib#getting-started)
 - [FlashLib in FRC](https://github.com/Flash3388/FlashLib/wiki/FlashLib-in-FRC)
    - [WPILib Integration](https://github.com/Flash3388/FlashLib/wiki/FlashLib-in-FRC#wpilib-integration)
    - [Using FlashLib with FRC Java Project](https://github.com/Flash3388/FlashLib/wiki/FlashLib-in-FRC#using-flashlib-with-frc-java-project)
-
-### Features:
-- [Robot Scheduling System](https://github.com/Flash3388/FlashLib/wiki/Robot-Scheduling-System)
-- [Dynamic Vision System](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System)
-- [Logging in FlashLib](https://github.com/Flash3388/FlashLib/wiki/Logging)
-- [Working with Time](https://github.com/Flash3388/FlashLib/wiki/Time-API)
 
 ### Releases:
 - [Release 1.0.0](https://github.com/Flash3388/FlashLib/wiki/Relase-1.0.0)
