@@ -14,7 +14,7 @@ Unlike standard use for __SLF4J__, __FlashLib__ prefers to regard loggers like a
 ### Creating a logger
 Because of the change in logger usage, __FlashLib__ provides the `LoggerBuilder` class which allows configuring a logger and building it.
 
-#### Configurations
+#### Builder Configurations
 
 __**Name**__<br/>
 Each logger has name, which can be used to identify it in the case of multiple loggers. The name is received in the constructor of `LoggerBuilder`.
@@ -65,6 +65,17 @@ Use `enabledDelegatedFileLogging` to enable this feature.
 The buffer is a blocking queue, and is limited in size. You may modify the buffer size using `setDelegatedLoggingCapacity`.
 
 When performance is important, it is recommended to use this feature.
+
+#### Logging Factory
+Alternatively, it is possible to use the `Logging` class to create a logger quickly. Instead of manually configuring the logger with `LoggerBuilder`, Use the `Logging` class for quick configurations.
+
+They following configurations are available:
+- `consoleLogger` - Uses default logger settings, with `enableConsoleLogging`.
+- `fileLogger` - Uses default logger settings, adding to it file logging with the follwing configurations:
+  - `JsonFormatter` for file formatting
+  - `setDateBasedFilesParent` - for date based parent
+  - `setTimeBasedFilePattern` - for time based file pattern
+- `stub` - a stub logger, does nothing
 
 ### Robot Logger
 A robot is defined to have a single logger, which is passed to `RobotMain.start`. This logger is available via the robot dependencies: `RunningRobot.INSTANCE.get().getLogger()`. Some __FlashLib__ classes, which require a logger, contain a constructor overload which accesses the robot dependencies to retrieve the logger. This is largely intended to ease creation of instances.
