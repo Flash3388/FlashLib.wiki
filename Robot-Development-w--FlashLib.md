@@ -142,6 +142,6 @@ public class Main {
     }
 }
 ```
-Notice that we provide a creation method to the `RobotMain` for creating out `Robot` class, and we also create a `Logger` for logging information. Make sure to define your logger depending on the logging functionality you desire.
+Notice that we provide a creation method to the `RobotMain` for creating out `Robot` class, and we also create a `Logger` for [logging information](https://github.com/Flash3388/FlashLib/wiki/Logging). Make sure to define your logger depending on the logging functionality you desire.
 
 The robot project is now ready.
