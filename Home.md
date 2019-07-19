@@ -29,7 +29,7 @@ __FlashLib__ uses a control loop for robot control. Users define control modes f
 
 Most robots have multiple systems, each performing a different task at the same time, and controlling that from code can sometimes get messy. Because of that, __FlashLib__ introduces a scheduling system which allows users to execute and schedule tasks for multiple robot systems quickly. Using the scheduling system allows for quick execution of a dozen different tasks, something that can be incredibly useful with autonomous robots.
 
-Please refer to the [Robot Scheduling System](https://github.com/Flash3388/FlashLib/wiki/Robot-Scheduling-System) page for further information.
+Please refer to the [Scheduling System](https://github.com/Flash3388/FlashLib/wiki/Scheduling-System) page for further information.
 
 #### Human Interface Devices 
 
