@@ -25,29 +25,29 @@ Enables logging into `syserr`. Disabled by default. Can be configured using `ena
 ##### File logging
 Enables logging into a file (or multiple files). 
 
-###### Destination File
+__**Destination File**__
 The destination file is defined by a pattern which matches the `java.util.logging.FileHandler` file name pattern. You may define the pattern using `setFilePattern`.
 
 The destination file may also be defined with a parent. There is no default, and this can be defined using `setLogFilesParent`.
 
-####### File Config
+__**File Config**__
 It is possible to configure size limitations for the log file. Use `setLogFileConfig` with the `LogFileConfig` class. This class allows defining the maximum size of a log file, which will force rotating to another log file, and also defining the max amount of log files.
 
 If the log pattern doesn't support multiple files (see `java.util.logging.FileHandler` for more information), then the log file will be overridden. 
 
 The files used will be rotated as writing continues, so files may be overridden.
 
-####### Time-Date Patterns
+__**Time-Date Patterns**__
 You may define a pattern for the file which is based on the current time. Using `setTimeBasedFilePattern`.
 
 You may define the log parent to a name based on the current date. Use `setDateBasedFilesParent`. This will set the parent to `logs/{logger name}/{current date}` under a given root.
 
-####### Formatter
+__**Formatter**__
 You may set a formatter (`java.util.logging.Formatter`) to format the output to the log file. Use `setFileLogFormatter`. 
 
 __FlashLib__ provides `JsonFormatter` class and recommends using it.
 
-####### Delegated Logging
+__**Delegated Logging**__
 Writing to files can be costly. Because of this, __FlashLib__ provides a delegated logging feature. In essence, instead of logging directly to the file, a call to the logger stores the log in a buffer, which is periodically flushed. 
 
 Use `enabledDelegatedFileLogging` to enable this feature.
