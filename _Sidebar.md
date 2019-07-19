@@ -11,13 +11,7 @@
 
 ### Features:
 - [Robot Scheduling System](https://github.com/Flash3388/FlashLib/wiki/Robot-Scheduling-System)
-   - [Overview](https://github.com/Flash3388/FlashLib/wiki/Robot-Scheduling-System#overview)
-- [Communication Management System](https://github.com/Flash3388/FlashLib/wiki/Communication-Management-System)
 - [Dynamic Vision System](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System)
-   - [The Vision Process](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System#the-vision-process)
-   - [Running and Controlling Vision](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System#running-and-controlling-vision)
-
-### Usage Guides
 - [Logging](https://github.com/Flash3388/FlashLib/wiki/Logging)
 - [Time](https://github.com/Flash3388/FlashLib/wiki/Time-API)
 
@@ -30,7 +24,7 @@
 - [Release 1.2.0](https://github.com/Flash3388/FlashLib/wiki/Release-1.2.0)
   - [Changelog](https://github.com/Flash3388/FlashLib/wiki/Release-1.2.0#changelog)
   - Old Pages:
-    - [The Communication Process](https://github.com/Flash3388/FlashLib/wiki/Communication-Management-System#the-communication-process)
+    - [Communication Management System](https://github.com/Flash3388/FlashLib/wiki/Communication-Management-System)
     - [Flashboard](https://github.com/Flash3388/FlashLib/wiki/Flashboard)
       - [Introduction](https://github.com/Flash3388/FlashLib/wiki/Flashboard#introduction)
       - [Remote Control](https://github.com/Flash3388/FlashLib/wiki/Flashboard#remote-control)
