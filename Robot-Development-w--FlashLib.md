@@ -10,9 +10,9 @@ Before we start, _FRC_ programmers should refer to the [FlashLib in FRC](https:/
 
 Before starting with our robot software, we need to learn how our robot software is going to be managed and controlled. That is because planning and writing a robot software works a lot differently than applications for personal computers.
 
-### Main Class
+### Robot Main Class
 
-A robot software contains a main class, which is responsible for integrating all the robot code into a single manageable place. The class will contain the objects which control our electronics, or perform algorithms and methods which use those objects.
+A robot software contains a primary class, which serves as the base for the code and is responsible for integrating all the robot code into a single manageable place. The class will contain the objects which control our electronics, or perform algorithms and methods which use those objects.
 
 ### Robot Systems
 
@@ -22,7 +22,7 @@ Because our robot is divided into systems, we would usually divide the software 
 
 ### Electronics
 
-Controlling a robot is basically controlling electronic devices on the robot which are connected to the robot computer. Those devices include actuators like motors or servos, as well as sensors like gyroscopes and ultrasonics. 
+Controlling a robot is basically controlling electronic devices on the robot which are connected to the robot computer. Those devices include actuators like motors or servos, as well as sensors like gyroscopes and _ultrasonics_. 
 
 To interact with those device our software needs to able to read and write into IO ports on the robot computer. There are several ways to do so:
 - Writing code which will interact with the IO ports. This can be a difficult task and requires knowledge in IO and maybe even low level development.
@@ -129,5 +129,19 @@ public class Robot extends IterativeRobot {
 	}
 }
 ```
+
+### Main
+Like any _Java_ program, our code requires a `main` method to serve as the codes entry point. In it, we will launch the robot:
+```Java
+public class Main {
+    public static void main(String[] args) {
+        Logger logger = new LoggerBuilder()
+                .build();
+
+        RobotMain.start(Robot::new, logger);
+    }
+}
+```
+Notice that we provide a creation method to the `RobotMain` for creating out `Robot` class, and we also create a `Logger` for logging information. Make sure to define your logger depending on the logging functionality you desire.
 
 The robot project is now ready.
