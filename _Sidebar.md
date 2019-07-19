@@ -12,8 +12,8 @@
 ### Features:
 - [Robot Scheduling System](https://github.com/Flash3388/FlashLib/wiki/Robot-Scheduling-System)
 - [Dynamic Vision System](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System)
-- [Logging](https://github.com/Flash3388/FlashLib/wiki/Logging)
-- [Time](https://github.com/Flash3388/FlashLib/wiki/Time-API)
+- [Logging in FlashLib](https://github.com/Flash3388/FlashLib/wiki/Logging)
+- [Working with Time](https://github.com/Flash3388/FlashLib/wiki/Time-API)
 
 ### Releases:
 - [Release 1.0.0](https://github.com/Flash3388/FlashLib/wiki/Relase-1.0.0)
