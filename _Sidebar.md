@@ -17,6 +17,9 @@
    - [The Vision Process](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System#the-vision-process)
    - [Running and Controlling Vision](https://github.com/Flash3388/FlashLib/wiki/Dynamic-Vision-System#running-and-controlling-vision)
 
+### Usage Guides
+- [Logging](https://github.com/Flash3388/FlashLib/wiki/Logging)
+
 ### Releases:
 - [Release 1.0.0](https://github.com/Flash3388/FlashLib/wiki/Relase-1.0.0)
 - [Release 1.0.1](https://github.com/Flash3388/FlashLib/wiki/Release-1.0.1)
