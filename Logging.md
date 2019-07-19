@@ -72,7 +72,7 @@ Alternatively, it is possible to use the `Logging` class to create a logger quic
 They following configurations are available:
 - `consoleLogger` - Uses default logger settings, with `enableConsoleLogging`.
 - `fileLogger` - Uses default logger settings, adding to it file logging with the follwing configurations:
-  - `JsonFormatter` for file formatting
+  - `setFileLogFormatter` with `JsonFormatter` for file formatting
   - `setDateBasedFilesParent` - for date based parent
   - `setTimeBasedFilePattern` - for time based file pattern
 - `stub` - a stub logger, does nothing
