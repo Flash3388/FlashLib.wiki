@@ -19,6 +19,7 @@
 
 ### Usage Guides
 - [Logging](https://github.com/Flash3388/FlashLib/wiki/Logging)
+- [Time](https://github.com/Flash3388/FlashLib/wiki/Time-API)
 
 ### Releases:
 - [Release 1.0.0](https://github.com/Flash3388/FlashLib/wiki/Relase-1.0.0)
