@@ -32,7 +32,7 @@ Having a way to use IO ports is not the entire story, because we also need to kn
 
 ### Operation Modes
 
-_FlashLib_ builds it robot framework on the bases of operation modes: a robot has several operation modes, in each mode the robot is controlled and performs different operations. A robot must have at least 1 mode: 
+__FlashLib__ builds it robot framework on the bases of operation modes: a robot has several operation modes, in each mode the robot is controlled and performs different operations. A robot must have at least 1 mode: 
 - disabled: This mode is a safety mode where the robot should remain idle and do nothing. This mode is a must.
 
 Other than disabled mode, users can decide which modes the robot has. If the robot only has one operation type, the it would have a disabled mode and an operation mode.
