@@ -22,7 +22,7 @@ Read further [here](https://github.com/Flash3388/FlashLib/wiki/Robot-Systems).
 
 ### Electronics
 
-Controlling a robot is basically controlling electronic devices on the robot which are connected to the robot computer. Those devices include actuators like motors or servos, as well as sensors like gyroscopes and _ultrasonics_. 
+Controlling a robot is basically controlling electronic devices on the robot which are connected to the robot computer. Those devices include actuators like motors or servos, as well as sensors like _gyroscopes_ and _ultrasonics_. 
 
 To interact with those device our software needs to able to read and write into IO ports on the robot computer. There are several ways to do so:
 - Writing code which will interact with the IO ports. This can be a difficult task and requires knowledge in IO and maybe even low level development.
