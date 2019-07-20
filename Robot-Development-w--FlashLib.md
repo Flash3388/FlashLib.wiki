@@ -1,10 +1,8 @@
-Do you need to create an amazing robot but want to do so quickly? Do you need a framework for you robot software so you won't have to create everything from scrach? Do you need your robot to do complicated tasks but don't know how?
+Do you need to create an amazing robot but want to do so quickly? Do you need a framework for you robot software so you won't have to create everything from scratch? Do you need your robot to do complicated tasks but don't know how?
 
-If any of these are true (or any other reason...) you have come to the right place! _FlashLib_ is not just a simple library, it provides a framework and a huge array of features and tools for any robot or just software in general. 
+If any of these are true (or any other reason...) you have come to the right place! __FlashLib__ is not just a simple library, it provides a framework and a huge array of features and tools for any robot or just software in general. 
 
-To help you get start, we will be reviewing what you can do with _FlashLib_ and how to use it to create your robot software. We assume that you do know a thing or two when jumping into this place, such as: what are motors, robots, sensors, etc.
-
-Before we start, _FRC_ programmers should refer to the [FlashLib in FRC](https://github.com/Flash3388/FlashLib/wiki/FlashLib-in-FRC) page to learn about using FlashLib with FRC robots because here we will be mostly discussing _FlashLib_ for non-_FRC_ robots.
+To help you get start, we will be reviewing what you can do with __FlashLib__ and how to use it to create your robot software. We assume that you do know a thing or two when jumping into this place, such as: what are motors, robots, sensors, etc.
 
 ## Robot Control
 
