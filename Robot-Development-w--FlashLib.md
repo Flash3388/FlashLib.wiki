@@ -63,7 +63,7 @@ There are several built-in implementations:
 
 ### Robot Bases
 
-Robot bases are classes which our main robot class should extend. Those classes contain the `main` method and are responsible for initialization and shutdown of the robot. __FlashLib__ provides several robot bases.
+Robot bases are classes which our main robot class should extend. Those classes are responsible for initialization and shutdown of the robot. __FlashLib__ provides several robot bases.
 
 #### `RobotBase`
 
