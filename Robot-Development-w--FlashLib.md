@@ -18,6 +18,8 @@ A robot is usually divided into systems, each responsible for performing differe
 
 Because our robot is divided into systems, we would usually divide the software similarly. Although not a must, we recommend making each robot system a different class. Those classes will have properties which will include objects and variables for controlling the system, and methods which will allow us to control the system from our main robot class. Once ready, we would create one object for each system in our main class and control those systems from there.
 
+Read further [here](https://github.com/Flash3388/FlashLib/wiki/Robot-Systems).
+
 ### Electronics
 
 Controlling a robot is basically controlling electronic devices on the robot which are connected to the robot computer. Those devices include actuators like motors or servos, as well as sensors like gyroscopes and _ultrasonics_. 
@@ -41,7 +43,7 @@ An example for user defined operation modes can be:
 
 Each mode is defined by an integer which is used to identify the mode. Disabled mode is identified as `0`, user-defined modes can choose their own mode value. No 2 modes can should use the same value.
 
-#### Mode Selectors
+#### Mode Suppliers
 
 To select which operation mode is currently used, _FlashLib_ uses the `RobotModeSupplier` interface. This interface has a single method: `get()` which returns the current mode value. A robot can have only one `RobotModeSupplier`.
 
@@ -50,25 +52,22 @@ There are several build-in mode selector types:
 
 ### Robot Control Loop
 
-Unlike desktop programs or applications, robot software is built iteratively, meaning that our robot is managed by a loop. _FlashLib_ provides robots with a loop which runs while the robot is operational, and from this loop user code is called. The loop takes care of different operation modes and allows our robot to operate without a stop.
+Unlike desktop programs or applications, robot software is built iteratively, meaning that our robot is managed by a loop. __FlashLib__ provides robots with a loop which runs while the robot is operational, and from this loop user code is called. The loop takes care of different operation modes and allows our robot to operate without a stop.
 
 ### Human Interface Devices
 
-_FlashLib_ provides a package for working with controllers and joysticks, allowing users to manual control the robot. However the problem is that there are many ways data from those controllers could be sent to our robot software. So to allow flexibility, _FlashLib_ uses the `HidInterface` interface which connects between the hid package and the actual controllers.
+__FlashLib__ provides a package for working with controllers and joysticks, allowing users to manual control the robot. However the problem is that there are many ways data from those controllers could be sent to our robot software. So to allow flexibility, __FlashLib__ uses the `HidInterface` interface which connects between the hid package and the actual controllers.
 
 There are several built-in implementations:
 - Empty: basically acts like no controller is actually connected.
 
 ### Robot Bases
 
-Robot bases are classes which our main robot class should extend. Those classes contain the `main` method and are responsible for initialization and shutdown of the robot. _FlashLib_ provides several robot bases.
+Robot bases are classes which our main robot class should extend. Those classes contain the `main` method and are responsible for initialization and shutdown of the robot. __FlashLib__ provides several robot bases.
 
 #### `RobotBase`
 
-`RobotBase` is the most basic base for robots. All other robots bases should extend this base. Here initialization and shutdown of the robot is handled. This class contains the robot's main method which should be called when 
-starting the robot software. When the robot is started, the user implementation of this class is initialized,
-robot and FlashLib systems are initialized and user robot code is then started by calling `robotMain()`.
-When the program exists, `robotShutdown()` is called.
+`RobotBase` is the most basic base for robots. All other robots bases should extend this base. Here initialization and shutdown of the robot is handled.  When the robot is started, the user implementation of this class is initialized, robot and __FlashLib__ systems are initialized and user robot code is then started by calling `robotMain()`. When the program exists, `robotShutdown()` is called.
 
 Using `RobotBase` is not recommended because it is very basic and doesn't provide a robot control loop. Instead, extend one of the following bases, each an extension of `RobotBase:
 
@@ -85,11 +84,11 @@ When the robot enters disabled mode, `disabledInit()` is called at the beginning
 
 Before the control loop starts, `robotInit()` is called. In here initialization of robot systems should be done. When the robot enters shutdown mode `robotFree()` is called to allow user shutdown operations.
 
-While the control loop is running, FlashLib's scheduling system is active allowing usage of it. When in `disabled` the `Scheduler` runs only `Runnable` objects and when in other modes both `Runnable` and `Action` objects are executed. When the robot switches operation modes, all `Action` objects are interrupted and stop running. 
+While the control loop is running, __FlashLib__'s [scheduling system](https://github.com/Flash3388/FlashLib/wiki/Scheduling-System) is active allowing usage of it. When in `disabled` the `Scheduler` runs only `Runnable` objects and when in other modes both `Runnable` and `Action` objects are executed. When the robot switches operation modes, all `Action` objects are interrupted and stop running. 
 
 ## Getting Started
 
-Depending on your build system, you will need to add a dependency requirement for _FlashLib_, which is located in _maven_.
+Depending on your build system, you will need to add a dependency requirement for __FlashLib__, which is located in _maven_.
 
 ### Gradle
 
