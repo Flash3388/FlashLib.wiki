@@ -77,7 +77,7 @@ The `Action` class contains methods for defining its properties. Setting the pro
   ```
 - To set run timeout, use `setTimeout` method, which receives `Time` from __FlashLib__'s __Time__ API. You may also call `cancelTimeout` to remove the defined timeout.
   ```Java
-  Action action = ...
+  Action action = new SomeAction();
   action.setTimeout(Time.milliseconds(timeoutInMilliseconds));
   ```
   ```Java
