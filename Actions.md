@@ -42,3 +42,35 @@ During the execution phase, the method `execute` is called periodically (the int
 
 #### Finishing Condition
 An __Action__ can report itself has finished, by returning `true` from the `isFinished` method.
+
+### Properties
+The `Action` class contains methods for defining its properties. Setting the properties should be done once the __Action__ is created, and cannot be done while it is running.
+
+- To set the requirements of an __Action__, use the `requires` method. Each call to this method will __add__ a new requirement and not override requirements already defined. Call to `resetRequirements` to clear defined requirements.
+  ```Java
+  Action action = ...
+  action.requires(subsystem);
+  ```
+  ```Java
+  public class SomeAction extends Action {
+      ...
+      public SomeAction(Subsystem subsystem) {
+          requires(subsystem);
+      }
+      ...
+  }
+  ```
+- To set run timeout, use `setTimeout` method, which receives `Time` from __FlashLib__'s __Time__ API. You may also call `cancelTimeout` to remove the defined timeout.
+  ```Java
+  Action action = ...
+  action.setTimeout(Time.milliseconds(timeoutInMilliseconds));
+  ```
+  ```Java
+  public class SomeAction extends Action {
+      ...
+      public SomeAction() {
+          setTimeout(Time.milliseconds(timeoutInMilliseconds));
+      }
+      ...
+  }
+  ```
