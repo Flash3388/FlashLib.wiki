@@ -1,0 +1,44 @@
+__Actions__ are tasks executed by __FlashLib__'s __Scheduler__. These tasks are more than a simple `run`, they are executed by specific steps, and can be considered as a complex task. 
+
+## Properties
+An __Action__ has several properties, which enhance it's capability.
+
+### Requirements
+An __Action__ has _requirements_. These are robot __Subsystems__ which the __Action__ aims to use. The __Scheduler__ ensures only one running __Action__ uses a certain __Subsystem__ at any given time.
+
+### Timeout
+An __Action__ can define a run timeout, which defines the maximum amount of time the __Action__ should run. Once the timeout was reached, the __Action__ will be stopped.
+
+## Execution Flow
+An __Action__ has several execution steps, which define the flow of the task. These steps allow defining a more complex behavior for tasks, to handle different situations, and points in the execution cycle of the task.
+
+The following is the flow of an __Action__:
+![Execution Flow](https://i.imgur.com/BJAvyXG.png)
+
+Once started, the task enters the initialization step, which allows users to initialize data or reset data holders.
+Next, the task enters the execution step. During this step, users should perform the main task logic. This step continues until the task is marked to be stop. 
+
+### Finishing steps
+One the task is marked for finishing, the task can either enter end, or interruption steps. 
+
+The end step is entered if the task reports to have finished. 
+
+Interruption step is entered in one of several condition:
+- The task was canceled by the user
+- The task was canceled by the scheduler due to requirement conflict
+- The task has timed out
+
+## Code
+__Actions__ are represented by the `Action` class, which is abstract class. Users are required to implement the contents of each execution step:
+- `initialize`: code for the initialization step. Default implementation: does nothing
+- `execute`: code for the execution step
+- `end`: code for ordered stop of the action
+- `interrupted`: code for interruption stop. Default implementation: calls `end`.
+- `isFinished`: indicates whether or not the action should stop running. Default implementation: returns `false`, which indicates that action should not stop.
+
+### Steps
+During the initialization phase, the method `initialize` is called once. This is done each time the action is started.
+During the execution phase, the method `execute` is called periodically (the interval depends on the __Scheduler__, but should largely be around few milliseconds). During the end step, `end` is called once. During the interruption step, `interrupted` is called once.
+
+#### Finishing Condition
+An __Action__ can report itself has finished, by returning `true` from the `isFinished` method.
