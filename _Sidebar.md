@@ -1,8 +1,10 @@
 ### [Home](https://github.com/Flash3388/FlashLib/wiki)
 
 ### Using FlashLib:
-- [Robot Systems](https://github.com/Flash3388/FlashLib/wiki/Robot-Systems)
-- [Scheduling Operations with the Robot](https://github.com/Flash3388/FlashLib/wiki/Scheduling-System)
+- Scheduling System
+  - [Robot Systems](https://github.com/Flash3388/FlashLib/wiki/Robot-Systems)
+  - [Introduction to Actions](https://github.com/Flash3388/FlashLib/wiki/Actions)
+  - [Scheduling Operations with the Robot](https://github.com/Flash3388/FlashLib/wiki/Scheduling-System)
 - [Performing Vision]()
 - [Logging in FlashLib](https://github.com/Flash3388/FlashLib/wiki/Logging)
 - [Working with Time](https://github.com/Flash3388/FlashLib/wiki/Time-API)
