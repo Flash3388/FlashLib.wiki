@@ -63,7 +63,7 @@ The `Action` class contains methods for defining its properties. Setting the pro
 
 - To set the requirements of an __Action__, use the `requires` method. Each call to this method will __add__ a new requirement and not override requirements already defined. Call to `resetRequirements` to clear defined requirements.
   ```Java
-  Action action = ...
+  Action action = new SomeAction();
   action.requires(subsystem);
   ```
   ```Java
