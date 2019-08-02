@@ -43,6 +43,21 @@ During the execution phase, the method `execute` is called periodically (the int
 #### Finishing Condition
 An __Action__ can report itself has finished, by returning `true` from the `isFinished` method.
 
+### Extending an Action
+To create an __Action__ you will need to extend it, and implement the step methods:
+```Java
+public class SomeAction extends Action {
+    @Override
+    protected void execute() {
+    }
+
+    @Override
+    protected void end() {
+    }
+}
+```
+`execute` and `end` are the only step methods which don't have a default implementation, and __must__ be implemented. The rest can be ignored, but when needed, can be implemented.
+
 ### Properties
 The `Action` class contains methods for defining its properties. Setting the properties should be done once the __Action__ is created, and cannot be done while it is running.
 
@@ -74,3 +89,17 @@ The `Action` class contains methods for defining its properties. Setting the pro
       ...
   }
   ```
+### Running an Action
+To start and action use the `start` method. To interrupt a running action, call `cancel` method. The `isRunning` method indicates whether or not the `Action` is running.
+```Java
+public class Robot extends IterativeRobot {
+    ...
+    @Override
+    protected void modeInit(RobotMode mode) {
+        new SomeAction().start();
+    }
+}
+```
+
+#### Actions and Robot Modes
+When the robot mode changes, all running actions will be interrupted.
