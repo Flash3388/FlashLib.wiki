@@ -1,7 +1,7 @@
 ### [Home](https://github.com/Flash3388/FlashLib/wiki)
 
 ### Using FlashLib:
-- Scheduling System
+- Scheduling
   - [Robot Systems](https://github.com/Flash3388/FlashLib/wiki/Robot-Systems)
   - [Introduction to Actions](https://github.com/Flash3388/FlashLib/wiki/Actions)
   - [Scheduling Operations with the Robot](https://github.com/Flash3388/FlashLib/wiki/Scheduling-System)
