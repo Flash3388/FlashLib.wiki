@@ -1,1 +1,30 @@
-The _Scheduling System_ is a management tool for running operations with the robot, allowing execution complex tasks concurrently.
+The __Scheduling System__ is a management tool for running operations with the robot which allows execution complex tasks concurrently. 
+
+## Introduction
+Consider an _operating system_. Modern _operating systems_ contain a component for scheduling process execution. This component, which did not exist in initial _operating systems_, is what allows the _operating system_ to run multiple processes concurrently.
+
+Similarly, we found that trying to manage tasks for multiple robot systems, which could actually run at the same, is extremely difficult. This is exactly what the __Scheduling System__ offers robot developers.
+
+## API
+The _scheduler_ is implemented in the `Scheduler` class.
+
+## Execution 
+The _scheduler_ can execute _tasks_ and _actions_. _Tasks_ are simple operations, which can be executed once, or repeatedly. _Actions_ are complex tasks, which support dependencies, execution steps, and are generally more powerful.
+
+Execution is synchronous to the robot main thread, and done in a batch. Basically, this means that thread-safety is largely unnecessary. In addition, this means the executing heavy tasks, such as IO operations is not recommended.
+
+### Execution Modes
+The _scheduler_ supports several execution modes:
+- `ALL`: execute both _tasks_ and _actions_
+- `ACTIONS_ONLY`: execute only _actions_
+- `TASKS_ONLY`: execute only _tasks_
+- `NOTHING`: don't execute anything
+
+### Executing Tasks
+_Tasks_ take the form of `SchedulerTask`. This interface has a single method `run`, which returns `true` to continue running, or `false` to stop running.
+
+To add a task for execution, call `Scheduler.add`. You may remove a task by calling `Scheduler.remove`. Due to the synchronous nature of the _scheduler_, a new _task_ will only start when the _scheduler_ has performed it's iteration, but removal is immediate.
+
+Use the `Tasks` class for helper methods for creating tasks. 
+
+### Executing Actions
