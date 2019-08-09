@@ -28,3 +28,6 @@ To add a task for execution, call `Scheduler.add`. You may remove a task by call
 Use the `Tasks` class for helper methods for creating tasks. 
 
 ### Executing Actions
+_Actions_ take the form of `Action`. Due to their complex nature, it's best to read about them [here](https://github.com/Flash3388/FlashLib/wiki/Actions).
+
+When an _action_ is started, there might be a case where 2 _actions_ require the same requirements. This is known as a conflict. The _scheduler_ takes responsibility for resolving such conflicts by canceling the execution of running _actions_ which cause the conflicts, preferring to keep the new ones.
