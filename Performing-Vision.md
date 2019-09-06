@@ -32,4 +32,8 @@ runner.start();
 ```
 
 #### Processing Pipeline
-To actually process an image, we would need to use `VisionPipeline`. This pipelien w
+To actually process an image, we would need to use `VisionPipeline`. 
+
+This pipeline contains multiple `ImageProcessor`s, which perform some processing on the image. This might be color manipulation, resizing and more. All in order to be able to analyze the image. 
+
+To analyze images, implement `ImageAnalyzer`, which extracts an `Analysis` out of an image. This analysis is done passed to a `Consumer`, which may handle this analysis.
