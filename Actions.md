@@ -1,7 +1,7 @@
 __Actions__ are tasks executed by __FlashLib__'s __Scheduler__. These tasks are more than a simple `run`, they are executed by specific steps, and can be considered as a complex task. 
 
 ## Properties
-An __Action__ has several properties, which enhance it's capability.
+An __Action__ has several properties, which enhance its capability.
 
 ### Requirements
 An __Action__ has _requirements_. These are robot __Subsystems__ which the __Action__ aims to use. The __Scheduler__ ensures only one running __Action__ uses a certain __Subsystem__ at any given time.
