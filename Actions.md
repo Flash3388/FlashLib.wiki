@@ -100,6 +100,19 @@ public class Robot extends IterativeRobot {
     }
 }
 ```
+### Action Groups
+_Action Groups_ are a specific implementation of `Action` which executes a group of 1 or more actions in a specific order. There are 2:
+- `ParallelActionGroup` for executing multiple actions concurrently. One should not that whether the execution is truly parallel or simply concurrent depends on the implementation on the `Scheduler`. In addition, it is important to be aware that multiple actions do not use the same subsystems.
+- `SequentialActionGroup` for executing actions in a sequential order, only starting the next, once the previous has finished.
+
+Usage is quite simple. One must construct the wanted class, and define the wanted actions:
+```Java
+Action group = new ParallelActionGroup()
+    .add(action1, action2);
+group.start();
+
+Action group = Actions.parallel(action1, action2);
+```
 
 #### Actions and Robot Modes
 When the robot mode changes, all running actions will be interrupted.
