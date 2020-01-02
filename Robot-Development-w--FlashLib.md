@@ -94,7 +94,7 @@ Depending on your build system, you will need to add a dependency requirement fo
 
 ```Groovy
 dependencies {
-    compile 'com.flash3388.flashlib:flashlib:$version'
+    implementation 'com.flash3388.flashlib:flashlib:$version'
 }
 ```
 
