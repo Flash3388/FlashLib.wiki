@@ -17,7 +17,7 @@ maybe a position sensor like an encoder. Other then that, we would need to expor
 
 ![Elevator System UML](https://i.imgur.com/koJWZpw.png)
 
-The structure is pretty simple. Note that all the actions done, are pretty rudimentary motions, with no sophistication. That's the idea of a system. More complex actions, like moving to a specific position, would require an [`Action`](https://github.com/Flash3388/FlashLib/wiki/Actions).
+The structure is pretty simple. Note that all the exposed functionalities are pretty rudimentary motions with no sophistication. That's the idea of a system. More complex actions, like moving to a specific position, would require an [`Action`](https://github.com/Flash3388/FlashLib/wiki/Actions).
 
 The following is an implementation example for the system. This is but one of many different
 ways the code might end up looking, it all depends about how the system is actually built and what
