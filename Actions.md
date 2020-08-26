@@ -101,119 +101,119 @@ public class RotateAction extends ActionBase {
 
 Pretty straight-forward. This is actually pretty close to how `RotateAction` from __FlashLib__ is actually implemented.
 
-## Properties
-An __Action__ has several properties, which enhance its capability.
+Now, to start the action, all we have to do is create an instance of it and call `start`:
+```Java
+Rotatable rotatable = ...
+RotateAction action = new RotateAction(rotatable, 0.5);
+action.start();
+```
+
+To stop it, we can use `cancel`:
+```Java
+action.cancel();
+```
+
+## Requirements
+When using `Action`s which operate a system on the robot, we must be careful not to run more than one `Action` at any given time. Doing so, might cause the system to go haywire, because multiple actions are commending it to do conflicting operations.
+
+To avoid such occurrence, we must define each `Action` its `Requirement`s: a series of systems it uses during execution. Using this definition, the `Scheduler` will make sure only one `Action` uses a system at any given time. 
+
+Using `Action.requires`, we may define the used systems:
+```Java
+Subsystem system1 = ...
+Subsystem system2 = ...
+
+Action action = ...
+action.requires(system);
+
+Action action2 = ...
+action2.requires(system, system2);
+```
+
+Assuming `action` is running, if we start `action2` now, a conflict of requirements will occur (both require `system`). The `Scheduler` will solve this by interrupting `action` and letting `action2`, the new action, to start.
+
+Taking a look at the `RotateAction` from before, we now need to update it's usage:
+```Java
+ShooterSystem shooter = ... // extends Subsystem implements Rotatable
+RotateAction action = new RotateAction(shooter, 0.5)
+            .requires(shooter);
+```
+_Note the usage of a sugar syntax when using `requires`._
+
+## Timeout
+`Action`s can be set with a _timeout_, which defines the maximum run time of the action:
+```Java
+Action action = ...
+action.setTimeout(Time.seconds(5));
+action.start();
+```
+In this example, if the action doesn't finish in `5` seconds, the `Scheduler` will interrupt it.
+
+## Action Group
+Sometimes, especially for complex tasks, it is necessary to perform several actions in a specific order.
+To do so, we will use `ActionGroup`s. These groups allow us to organize execution order of several
+actions, and run them.
+
+For example, to run actions in sequence:
+```Java
+Action action1 = ...;
+Action action2 = ...;
+Action group = Actions.sequential(action1, action2);
+
+// using a sugar syntax:
+Action group2 = new SomeAction()
+          .andThen(new SomeOtherAction());
+```
+Or running in parallel
+```Java
+Action action1 = ...;
+Action action2 = ...;
+Action group = Actions.parallel(action1, action2);
+
+// using a sugar syntax
+Action group2 = new SomeAction()
+          .alongWith(new SomeOtherAction());
+```
+
+It is also possible to combine them:
+```Java
+// using a sugar syntax
+Action group2 = new SomeAction()
+          .alongWith(new SomeOtherAction());
+          .andThen(new LastAction());
+```
+This will cause `SomeAction` and `SomeOtherAction` to be executed in parallel, and when both
+are finished `LastAction` will start.
 
 ### Requirements
-An __Action__ has _requirements_. These are robot __Subsystems__ which the __Action__ aims to use. The __Scheduler__ ensures only one running __Action__ uses a certain __Subsystem__ at any given time.
-
-### Timeout
-An __Action__ can define a run timeout, which defines the maximum amount of time the __Action__ should run. Once the timeout was reached, the __Action__ will be stopped.
-
-## Execution Flow
-An __Action__ has several execution steps, which define the flow of the task. These steps allow defining a more complex behavior for tasks, to handle different situations, and points in the execution cycle of the task.
-
-The following is the flow of an __Action__:
-![Execution Flow](https://i.imgur.com/BJAvyXG.png)
-
-Once started, the task enters the initialization step, which allows users to initialize data or reset data holders.
-Next, the task enters the execution step. During this step, users should perform the main task logic. This step continues until the task is marked to be stop. 
-
-### Finishing steps
-One the task is marked for finishing, the task can either enter end, or interruption steps. 
-
-The end step is entered if the task reports to have finished. 
-
-Interruption step is entered in one of several condition:
-- The task was canceled by the user
-- The task was canceled by the scheduler due to requirement conflict
-- The task has timed out
-
-## Code
-__Actions__ are represented by the `Action` class, which is abstract class. Users are required to implement the contents of each execution step:
-- `initialize`: code for the initialization step. Default implementation: does nothing
-- `execute`: code for the execution step
-- `end`: code for ordered stop of the action
-- `interrupted`: code for interruption stop. Default implementation: calls `end`.
-- `isFinished`: indicates whether or not the action should stop running. Default implementation: returns `false`, which indicates that action should not stop.
-
-### Steps
-During the initialization phase, the method `initialize` is called once. This is done each time the action is started.
-During the execution phase, the method `execute` is called periodically (the interval depends on the __Scheduler__, but should largely be around few milliseconds). During the end step, `end` is called once. During the interruption step, `interrupted` is called once.
-
-#### Finishing Condition
-An __Action__ can report itself has finished, by returning `true` from the `isFinished` method.
-
-### Extending an Action
-To create an __Action__ you will need to extend it, and implement the step methods:
+When using `ActionGroups`, we must pay good attention to what requirements the action have, and define
+them for the groups, just like any other action. The requirements of a group, is essentially the requirements of all it's actions.
 ```Java
-public class SomeAction extends Action {
-    @Override
-    protected void execute() {
-    }
-
-    @Override
-    protected void end() {
-    }
-}
-```
-`execute` and `end` are the only step methods which don't have a default implementation, and __must__ be implemented. The rest can be ignored, but when needed, can be implemented.
-
-### Properties
-The `Action` class contains methods for defining its properties. Setting the properties should be done once the __Action__ is created, and cannot be done while it is running.
-
-- To set the requirements of an __Action__, use the `requires` method. Each call to this method will __add__ a new requirement and not override requirements already defined. Call to `resetRequirements` to clear defined requirements.
-  ```Java
-  Action action = new SomeAction();
-  action.requires(subsystem);
-  ```
-  ```Java
-  public class SomeAction extends Action {
-      ...
-      public SomeAction(Subsystem subsystem) {
-          requires(subsystem);
-      }
-      ...
-  }
-  ```
-- To set run timeout, use `setTimeout` method, which receives `Time` from __FlashLib__'s __Time__ API. You may also call `cancelTimeout` to remove the defined timeout.
-  ```Java
-  Action action = new SomeAction();
-  action.setTimeout(Time.milliseconds(timeoutInMilliseconds));
-  ```
-  ```Java
-  public class SomeAction extends Action {
-      ...
-      public SomeAction() {
-          setTimeout(Time.milliseconds(timeoutInMilliseconds));
-      }
-      ...
-  }
-  ```
-### Running an Action
-To start and action use the `start` method. To interrupt a running action, call `cancel` method. The `isRunning` method indicates whether or not the `Action` is running.
-```Java
-public class Robot extends IterativeRobot {
-    ...
-    @Override
-    protected void modeInit(RobotMode mode) {
-        new SomeAction().start();
-    }
-}
-```
-### Action Groups
-_Action Groups_ are a specific implementation of `Action` which executes a group of 1 or more actions in a specific order. There are 2:
-- `ParallelActionGroup` for executing multiple actions concurrently. One should not that whether the execution is truly parallel or simply concurrent depends on the implementation on the `Scheduler`. In addition, it is important to be aware that multiple actions do not use the same subsystems.
-- `SequentialActionGroup` for executing actions in a sequential order, only starting the next, once the previous has finished.
-
-Usage is quite simple. One must construct the wanted class, and define the wanted actions:
-```Java
-Action group = new ParallelActionGroup()
-    .add(action1, action2);
-group.start();
-
-Action group = Actions.parallel(action1, action2);
+// using a sugar syntax
+Action group2 = new SomeAction()
+          .alongWith(new SomeOtherAction());
+          .requires(system1, system2);
 ```
 
-#### Actions and Robot Modes
-When the robot mode changes, all running actions will be interrupted.
+With _parallel_ groups, be careful not to use several actions which have a joint requirement. 
+
+## Specialized Actions
+Some specialized action types are available, for better convenience of usage:
+- `Actions.wait(Time time)`: a wait action. Does nothing, for a given amount of time. Useful in `ActionGroup`s, when waiting is needed.
+```Java
+Action group = new DoSomething()
+         .andThen(Actions.wait(Time.seconds(5)))
+         .andThen(new DoAnotherThing());
+```
+- `Actions.instant(Runnable runnable)`: runs the given `Runnable` once, and stops. Useful for execution actions which don't need the repetition of `execute`.
+```Java
+Action action = Actions.instant(()-> System.out.println("hello world"));
+```
+- `Actions.fromRunnable(Runnable runnable)`: runs the given `Runnable` continuously in the execution phase.
+```Java
+Action action = Actions.fromRunnable(()-> System.out.println("endless hello world"));
+```
+- `Actions.periodic(Runnable runnable, Time period)`: runs the given `Runnable` once every _period_ of time.   
+```Java
+Action action = Actions.periodic(()-> System.out.println("periodic hello world"), Time.seconds(1));
+```
