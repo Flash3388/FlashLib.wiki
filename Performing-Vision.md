@@ -5,35 +5,72 @@ Sensing and operating is a huge part of operating a robot. One such sensing tech
 ![Vision Process](https://i.imgur.com/hzIZhWl.png)
 
 - Images are provided by `ImageSource` implementations. The source may provide the same image, different images, or not provide any image at all.
-- Images then pass through `ImagePipeline`s. These pipelines may perform processing or just write the image to some output.
-  - For processing the image, a pipeline may be a `VisionPipeline`. Such pipeline processes images using `ImageProcessor`s, and analyzes the result using an `ImageAnalyzer`. After an analysis was created, the analysis is passed to an output consumer.
+- Images then pass through `Pipeline`s. These pipelines may perform processing or just write the image to some output.
+  - For processing the image, a pipeline may be a `VisionPipeline`. Such pipeline processes images using `Processor`s, and analyzes the result using an `Analyzer`. After an analysis was created, the analysis is passed to an output consumer.
 
 ### Implementing
 
 #### Basic Pipeline
 The most basic process can be displaying an image from a source:
 ```Java
-ImageSource<ImageType> source = ...
-ImagePipeline<ImageType> displayingPipeline = ...
+ScheduledExecutorService executorService = ...
 
-ImageDelegator delegator = new ImageDelegator(source, displayingPipeline);
-```
+Source<Image> source = ...
+Pipeline<Image> pipeline = ...
 
-The `ImageDelegator` object actually runs the process. This can be done in one of 2 ways. Manually:
-```Java
-while(shouldRun) {
-  delegator.delegate();
-}
+Future<?> pollFuture = source.asyncPollAtFixedRate(executorService, Time.milliseconds(100), pipeline);
 ```
-Or with an executor:
+This will start an asynchronous polling of images from the source, passing it over to `pipeline`.
+
+It is also possible to diverge pipes, so the images reaches multiple pipelines:
 ```Java
-Runner runner = new ImageDelegationRunner(delegator, Time.seconds(1), logger);
-runner.start();
+Pipeline<Image> pipeline = new SomePipeline<>()
+          .divergeTo(new AnotherPipeline<>());
 ```
 
 #### Processing Pipeline
-To actually process an image, we would need to use `VisionPipeline`. 
+Processing images is done using a `Processor` line. The job of the processor is to run some operations on the image and extract features for analysis. Once the processors are done, the analyzer can analyze the image for information.
 
-This pipeline contains multiple `ImageProcessor`s, which perform some processing on the image. This might be color manipulation, resizing and more. All in order to be able to analyze the image. 
+To build the processing pipeline, we would use `VisionPipeline`, and define our processors and analyzer there:
+```Java
+Pipeline<Image> pipeline = new VisionPipeline.Builder<>()
+        .processor((input)-> {
+            // do something and return an output
+            return output;
+         })
+        .analyse((original, postProcess)-> {
+            // here we need to produce an Analysis object with information that we want
+            return Optional.of(new Analysis.Builder()
+                         .put("somekey", "somedata")
+                         .build());    
+         })
+         .analysisTo((analysis)-> {
+             // here we need to define what to do with the analysis, where to send it.
+             // normally we can send it to the robot somehow.
+         })
+         .build();
+```
+Now we can use the created `Pipeline` like any other.
 
-To analyze images, implement `ImageAnalyzer`, which extracts an `Analysis` out of an image. This analysis is done passed to a `Consumer`, which may handle this analysis.
+For complex processing, we can diving the processors to work in a cascading manner: each performing
+some operation and passing it on to the next. This can be done using the `pipeTo` method from `Processor`:
+```Java
+Processor<byte[], String> bytesToString = ...;
+Processor<String, Integer> stringToInt = ...;
+
+Processor<byte[], Integer> bytesToInt = bytesToString.pipeTo(stringToInt);
+```
+
+It is also possible to diverge the input or output of a processor into a pipeline. Can be useful
+to show information will processing.
+```Java
+Processor<byte[], String> bytesToString = ...;
+Processor<String, Integer> stringToInt = ...;
+
+Processor<byte[], Integer> bytesToInt = bytesToString
+                .divergeIn(System.out::println) // will print the bytes[] received into bytesToString
+                .divergeOut(System.out::println) // will print the String produced by bytesToString
+                .pipeTo(stringToInt);
+```
+
+Using a combination of `divergeIn`, `divergeOut` and `pipeTo`, it is possible to create powerful, but modular processing pipelines.
