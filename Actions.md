@@ -129,16 +129,33 @@ action.requires(system);
 Action action2 = ...
 action2.requires(system, system2);
 ```
-
 Assuming `action` is running, if we start `action2` now, a conflict of requirements will occur (both require `system`). The `Scheduler` will solve this by interrupting `action` and letting `action2`, the new action, to start.
 
 Taking a look at the `RotateAction` from before, we now need to update it's usage:
 ```Java
-ShooterSystem shooter = ... // extends Subsystem implements Rotatable
-RotateAction action = new RotateAction(shooter, 0.5)
-            .requires(shooter);
+Rotatable rotatable = ...
+RotateAction action = new RotateAction(rotatable, 0.5)
+            .requires(rotatable);
 ```
 _Note the usage of a sugar syntax when using `requires`._
+
+However, it is usually preferable to define the requirements in the constructor of the action implementations. Let's modify `RotateAction`'s constructor for example:
+```Java
+    public RotateAction(Rotatable rotatable, double speed) {
+        mRotatable = rotatable;
+        mSpeed = speed;
+ 
+        requires(rotatable);
+    }
+```
+So now, using the action is as simple as:
+```Java
+Rotatable rotatable = ...
+RotateAction action = new RotateAction(rotatable, 0.5);
+action.start();
+```
+
+This simplifies the work for users of the action. All action implementations in __FlashLib__ guarantee such behavior.
 
 ## Timeout
 `Action`s can be set with a _timeout_, which defines the maximum run time of the action:
@@ -186,8 +203,8 @@ This will cause `SomeAction` and `SomeOtherAction` to be executed in parallel, a
 are finished `LastAction` will start.
 
 ### Requirements
-When using `ActionGroups`, we must pay good attention to what requirements the action have, and define
-them for the groups, just like any other action. The requirements of a group, is essentially the requirements of all it's actions.
+When using `ActionGroups`, we must pay good attention to what requirements the action have. By default, action groups will copy the requirements of all the actions they contain, so there shouldn't be any
+problem as long as all the actions used, define the appropriate requirements. If not, simply add `requires` call like with any other action:
 ```Java
 // using a sugar syntax
 Action group2 = new SomeAction()
