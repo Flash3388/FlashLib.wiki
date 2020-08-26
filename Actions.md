@@ -1,5 +1,106 @@
 __Actions__ are tasks executed by __FlashLib__'s __Scheduler__. These tasks are more than a simple `run`, they are executed by specific steps, and can be considered as a complex task. 
 
+Using `Action`s, we can instruct the robot and its system to perform complex tasks of various types. This makes `Action`s very crucial for robot control.
+
+## Execution Flow
+
+Actions are built on a specific execution flow, which is provided by the `Scheduler`:
+
+![Execution Flow](https://i.imgur.com/BJAvyXG.png)
+
+Once started, the task enters the initialization step, which allows users to initialize data or reset data holders in preparation for running.
+
+Next, the task enters the execution step. During this step, users should perform the main task logic. This step continues until the task is marked to be stop.
+
+The action can be marked to stop in several ways:
+- The `Action` reports that it has finished.
+- An outside user calls `cancel`
+- The `Scheduler` interrupted the `Action`.
+
+If the action stopped because it reported a finish, the flow enters the end phase. Otherwise it enters the interruption phase. 
+
+## Implementation
+An `Action` implementation is a class which implements `Action` interface. Although it's actually recommended to extend the `ActionBase` instead. 
+
+When implementing an `Action`, users need to implement what the action should be doing at each phase of it's execution flow.
+
+This is done by implementing the following methods:
+- `void initialize()`: (_optional_) initialization step.
+- `void execute()`: (_required_) execution step.
+- `boolean isFinished()`: (_optional_) reports when the `Action` is finished. Should return `true` when it is,
+`false` otherwise.
+- `void end(boolean wasInterrupted)`: (_optional_) during the ending/interruption steps. If in interruption step, `wasInterrupted` would be `true`. If in ending step, `wasInterrupted` would be `false`.
+
+An empty `Action` class, would look as such:
+```Java
+public class SomeAction extends ActionBase {
+
+    @Override
+    public void initialize() {
+
+    }
+
+    @Override
+    public void execute() {
+
+    }
+
+    @Override
+    public boolean isFinished() {
+        return false;
+    }
+
+    @Override
+    public void end(boolean wasInterrupted) {
+
+    }
+}
+```
+
+The following example `RotateAction` is an `Action` which rotates a `Rotatable` at a constant speed
+forever (until canceled or interrupted).
+
+We would need two instance variables: the `Rotatable` and the wanted speed.
+Then we would need to implement the execution behavior.
+
+```Java
+public class RotateAction extends ActionBase {
+
+    private final Rotatable mRotatable;
+    private final double mSpeed;
+
+    public RotateAction(Rotatable rotatable, double speed) {
+        mRotatable = rotatable;
+        mSpeed = speed;
+    }
+
+    @Override
+    public void initialize() {
+        // nothing to do here, so leave empty.
+    }
+
+    @Override
+    public void execute() {
+        // here we actually rotate the rotatable
+        mRotatable.rotate(mSpeed);
+    }
+
+    @Override
+    public boolean isFinished() {
+        // we want the action to run forever (until interrupted/canceled) so we will just return false.
+        return false;
+    }
+
+    @Override
+    public void end(boolean wasInterrupted) {
+        // when finished, it's best to just stop the rotatable
+        mRotatable.stop();
+    }
+}
+```
+
+Pretty straight-forward. This is actually pretty close to how `RotateAction` from __FlashLib__ is actually implemented.
+
 ## Properties
 An __Action__ has several properties, which enhance its capability.
 
