@@ -3,6 +3,7 @@
 ### Using FlashLib:
 - __Components__
   - [HID Control](https://github.com/Flash3388/FlashLib/wiki/HID-Control)
+  - [IO Control](https://github.com/Flash3388/FlashLib/wiki/IO-Control)
 - __Scheduling__
   - [Robot Systems](https://github.com/Flash3388/FlashLib/wiki/Robot-Systems)
   - [Introduction to Actions](https://github.com/Flash3388/FlashLib/wiki/Actions)
