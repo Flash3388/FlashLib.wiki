@@ -10,6 +10,8 @@ _Input/Output_ devices are electronic components connected to the robot which ca
   - [PWM](#pwm)
 - [Interfacing with Devices](#interfacing-with-devices)
   - [Built-In](#built-in)
+  - [Speed Controllers](#speed-controllers)
+  - [Position Controllers](#position-controllers)
 
 ## Ports API
 
@@ -146,3 +148,35 @@ Before we start implementing, we can choose a interface from `flashlib.core.io` 
 - `Ultrasonic`: an ultrasonic range-finder connected with a digital input port to receive distance pulses and with a digital output port to sends pings.
 - `PwmSpeedController`: a `SpeedController` controlled via a PWM port.
 - `PwmPositionController`: a `PositionController` controlled via a PWM port.
+
+### Speed Controllers
+
+Speed controllers are devices which allow control over motors and are represented with `SpeedController` interface.
+```Java
+SpeedController controller = ...;
+
+// sets the speed of the actuator controlled by the device.
+// the speed value is made up of 2 properties:
+// - direction of motion (clockwise or counter-clockwise) defined by the sign of the value. 
+// + = clockwise, - = counter-clockwise
+// - power/speed of motion defined in percentage by the absolute value (0.5 = 50%).
+controller.set(0.5);
+
+// stops the motion of the speed controller
+controller.stop();
+```
+
+### Position Controllers
+
+Position controllers are devices which allow control over position-accurate motors and are represented with `PositionController` interface.
+```Java
+PositionController controller = ...;
+
+// sets the position of the actuator controlled by the device.
+// the position value is a percentage indicating the target position (0.5 = 50% = center position).
+// some controllers have circular position motion (like servos). In such cases, 1.0 position is the same as 0.0.
+controller.set(0.5);
+
+// stops the motion of the speed controller
+controller.stop();
+```
