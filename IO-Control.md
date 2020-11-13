@@ -9,6 +9,7 @@ _Input/Output_ devices are electronic components connected to the robot which ca
   - [Digital Output](#digital-output)
   - [PWM](#pwm)
 - [Interfacing with Devices](#interfacing-with-devices)
+  - [Built-In](#built-in)
 
 ## API
 
@@ -123,6 +124,25 @@ port.close();
 
 Using the `IoInterface` we can create ports which will then can be used to interface with different devices. However, interfacing is not so straightforward, as it depends on the specific device, as each device uses different ports and expects or returns different types of data.
 
+Before we start implementing, we can choose a interface from `flashlib.core.io` that describes the device. The interfaces contain methods which are recommended for devices of such types.
+- `Accelerometer`: a single-axis accelerometer
+- `Accelerometer3`: a 3-axis accelerometer
+- `Encoder`: an incremental encoder
+- `Gyro`: a single axis gyroscope
+- `RangeFinder`: a sensor which returns distance (like Ultrasonic)
+- `Solenoid`: a solenoid valve
+- `DoubleSolenoid`: a double solenoid valve
+- `PositionController`: an actuator with accurate position motion (like servo)
+- `SpeedController`: an actuator focused on fast rotation (like electric motor)
+
 ### Built-In
 
-Luckily, `flashlib.core.io` provides several classes which interface with different devices.
+`flashlib.core.io` provides several classes which interface with different devices:
+- `AnalogAccelerometer`: a single-axis acceleromter connected via an analog input port.
+- `AnalogGyro`: a single-axis gyro connected via an analog input port.
+- `AnalogRangeFinder`: a range-finder connected via an analog input port.
+- `PulseEncoder`: an incremental encoder connected via digital input port and communicated with pulses.
+- `PulseWidthRangeFinder`: a range-finder connected via a digital input port and communicates with pulse modulation.
+- `Ultrasonic`: an ultrasonic range-finder connected with a digital input port to receive distance pulses and with a digital output port to sends pings.
+- `PwmSpeedController`: a `SpeedController` controlled via a PWM port.
+- `PwmPositionController`: a `PositionController` controlled via a PWM port.
