@@ -1,6 +1,19 @@
 _Human Interface Devices_ or _HID_ refers to devices which allow humans to interact with computers, such as gamepads, keyboards and such. Using such devices, we can allow users/drivers to control the operation of the robot.
 
+- [API](#api)
+  - [HID](#hid)
+  - [Acquiring HID](#acquiring-hid)
+  - [Axis](#axis)
+  - [Button](#button)
+    - [Buttons and Actions](#buttons-and-actions)
+  - [POV](#pov)
+  - [Special HIDs](#special-hids)
+    - [Joystick](#joystick)
+    - [Xbox Controller](#xbox-controller)
+
 ## API
+
+### HID
 
 The `flashlib.core.hid` component provides an API to access information from different HIDs which are _connected_ to the robot.
 
@@ -91,9 +104,57 @@ int value = pov.getAsInt();
 
 ### Special HIDs
 
-Other than the basic `HID` interface, there are also specialized types that fit specific devices:
-- `Joystick`: a flight joystick, with a single stick in the center and a variety of buttons.
-- `XboxController`: a console controller like the different Xbox controllers and even playstation controllers.
+Other than the basic `HID` interface, there are also specialized types that fit specific devices.
 
+#### Joystick
 
+A flight joystick, with a single stick in the center, a variety of buttons and a single POV. Such
+devices are represented by `Joystick` interface and acquired from `HidInterface.newJoystick`:
+```Java
+HidChannel channel = ...;
+HidInterface hidInterface = RunningRobot.getControl().getHidInterface();
 
+Joystick joystick = hidInterface.newJoystick(channel);
+```
+The `HidChannel` used follows the same rules as with `HidInterface.newHid` such that a call to `newHid`
+with the same `HidChannel` instance will produce the an `Hid` interface representing the joystick.
+
+Usage of controls follows the API of `Hid`. However, there are several enhancements for comfort:
+- Joysticks generally possess some similarities in axes available. Thanks to this, it is possible to use the
+`Joystick.getAxis(JoystickAxis)` overload, which receives values from the `JoystickAxis` enum instead of 
+an index. However, some axes will not be represented by the enum, since they are not shared by all joysticks.
+- Similarly, the `Joystick.getButton(JoystickButton)` overload provides easier access to buttons.
+- Since joysticks possess a single POV, the `Joystick.getPov()` overload can be used instead of providing an index.
+
+#### Xbox Controller
+
+A console controller like the different Xbox controllers and even playstation controllers. Such devices have a specific layout of controls and poses a specialized POV. They can be acquired with `HidInterface.newXboxController`:
+```Java
+HidChannel channel = ...;
+HidInterface hidInterface = RunningRobot.getControl().getHidInterface();
+
+XboxController controller = hidInterface.newXboxController(channel);
+```
+
+The `HidChannel` used follows the same rules as with `HidInterface.newHid` such that a call to `newHid`
+with the same `HidChannel` instance will produce the an `Hid` interface representing the controller.
+
+Usage of controls follows the API of `Hid`. However, there are several enhancements for comfort:
+- Controllers generally possess similar (if not identical) layout of axes. Thanks to this, it is possible to use the
+`XboxController.getAxis(XboxAxis)` overload, which receives values from the `XboxAxis` enum instead of 
+an index.
+- Similarly, the `XboxController.getButton(XboxButton)` overload provides easier access to buttons.
+- Controllers possess a single specialized POV called D-PAD. This control is represented in a special `Dpad` interface and can be accessed with `XboxController.getDpad()`
+```Java
+XboxController controller = ...
+Dpad dpad = controller.getDpad();
+
+// Can be used just like with the normal Pov interface
+int value = dpad.getAsInt();
+
+// However, DPADs are special because they have 4 buttons indicating directions. These can be accessed from
+// the interface and used just like any button
+Button up = dpad.up();
+boolean isDown = up.getAsBoolean();
+up.whenActive(new SomeActionToRun());
+```
