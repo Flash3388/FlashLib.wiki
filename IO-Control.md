@@ -7,6 +7,8 @@ _Input/Output_ devices are electronic components connected to the robot which ca
   - [Analog Output](#analog-output)
   - [Digital Input](#digital-input)
   - [Digital Output](#digital-output)
+  - [PWM](#pwm)
+- [Interfacing with Devices](#interfacing-with-devices)
 
 ## API
 
@@ -117,3 +119,10 @@ port.getDuty();
 // closes the port
 port.close();
 ```
+## Interfacing with Devices
+
+Using the `IoInterface` we can create ports which will then can be used to interface with different devices. However, interfacing is not so straightforward, as it depends on the specific device, as each device uses different ports and expects or returns different types of data.
+
+### Built-In
+
+Luckily, `flashlib.core.io` provides several classes which interface with different devices.
