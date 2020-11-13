@@ -1,6 +1,6 @@
 _Input/Output_ devices are electronic components connected to the robot which can be used to move parts of the robot or to get information from the environment. Devices like sensors and motor controllers conform to this category.
 
-- [API](#api)
+- [Ports API](#ports-api)
   - [Ports](#ports)
   - [Acquiring a Port](#acquiring-a-port)
   - [Analog Input](#analog-input)
@@ -11,7 +11,7 @@ _Input/Output_ devices are electronic components connected to the robot which ca
 - [Interfacing with Devices](#interfacing-with-devices)
   - [Built-In](#built-in)
 
-## API
+## Ports API
 
 ### Ports
 
