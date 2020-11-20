@@ -17,7 +17,7 @@ The following are examples for systems.
 - Elevator:  A system which controls an elevator. May contain actuators which raise and lower the elevator. In addition, it is possible for this system to control and access sensors related to this system, such as an _encoder_ or other sensors to measure the elevator height and much more. Such system may export a functionality such as 'lift' or 'lower' and more.
 
 ## Implementing
-A system is represented by a class which extends the `Subsystem` class. It should contain instance variables which are the components which make up the system (i.e. actuators, sensors) and should expose methods that allow controlling the system or getting information from it (i.e. `move`, `rotate`, `getDistanceToTarget`, etc).
+A system is represented by a class which extends the `Subsystem` class. It should contain instance variables which are the components which make up the system (i.e. actuators, sensors) and should expose methods that allow controlling the system or getting information from it (i.e. `move`, `rotate`, `getDistanceToTarget`, etc). It is important that each system have only one instance in use.
 
 ### Example
 As mentioned before, an example for a system could be an elevator. We would need one or more actuators and
