@@ -2,6 +2,14 @@ __Actions__ are tasks executed by __FlashLib__'s __Scheduler__. These tasks are 
 
 Using `Action`s, we can instruct the robot and its system to perform complex tasks of various types. This makes `Action`s very crucial for robot control.
 
+- [Execution Flow](#execution-flow)
+- [Implementation](#implementation)
+- [Requirements](#requirements)
+- [Timeout](#timeout)
+- [Action Group](#action-group)
+  - [Requirements](#requirements)
+- [Specialized Actions](#specialized-actions)
+
 ## Execution Flow
 
 Actions are built on a specific execution flow, which is provided by the `Scheduler`:
@@ -161,7 +169,7 @@ This simplifies the work for users of the action. All action implementations in 
 `Action`s can be set with a _timeout_, which defines the maximum run time of the action:
 ```Java
 Action action = ...
-action.setTimeout(Time.seconds(5));
+action.withTimeout(Time.seconds(5));
 action.start();
 ```
 In this example, if the action doesn't finish in `5` seconds, the `Scheduler` will interrupt it.
