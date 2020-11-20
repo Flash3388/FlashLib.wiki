@@ -6,9 +6,9 @@
   - [IO Control](https://github.com/Flash3388/FlashLib/wiki/IO-Control)
   - [Clock and Time](https://github.com/Flash3388/FlashLib/wiki/Robot-Clock)
 - __Scheduling__
+  - [Introduction to Scheduling](https://github.com/Flash3388/FlashLib/wiki/Scheduling-System)
   - [Robot Systems](https://github.com/Flash3388/FlashLib/wiki/Robot-Systems)
-  - [Introduction to Actions](https://github.com/Flash3388/FlashLib/wiki/Actions)
-  - [Scheduling Operations with the Robot](https://github.com/Flash3388/FlashLib/wiki/Scheduling-System)
+  - [Robot Actions](https://github.com/Flash3388/FlashLib/wiki/Actions)
 - [Performing Vision](https://github.com/Flash3388/FlashLib/wiki/Performing-Vision)
 - [Logging in FlashLib](https://github.com/Flash3388/FlashLib/wiki/Logging)
 - [Working with Time](https://github.com/Flash3388/FlashLib/wiki/Time-API)
