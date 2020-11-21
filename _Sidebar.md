@@ -17,6 +17,7 @@
 - [Robot Development w/ FlashLib](https://github.com/Flash3388/FlashLib/wiki/Robot-Development-w--FlashLib)
    - [Robot Control](https://github.com/Flash3388/FlashLib/wiki/Robot-Development-w--FlashLib#robot-control)
    - [Getting Started](https://github.com/Flash3388/FlashLib/wiki/Robot-Development-w--FlashLib#getting-started)
+- [Making Our First Robot](https://github.com/Flash3388/FlashLib/wiki/Guide-to-Making-Our-First-Robot)
 
 ### Releases:
 - [Release 1.0.0](https://github.com/Flash3388/FlashLib/wiki/Relase-1.0.0)
