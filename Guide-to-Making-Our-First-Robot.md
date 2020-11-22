@@ -169,7 +169,7 @@ The components are:
 - [`mIoInterface`](https://github.com/Flash3388/FlashLib/wiki/IO-Control): allows interfacing with the hardware of the local platform, in order to control electronic components.
 - [`mHidInterface`](https://github.com/Flash3388/FlashLib/wiki/HID-Control): allows interfacing with controllers and other human interface devices, providing human control.
 - [`mScheduler`](https://github.com/Flash3388/FlashLib/wiki/Scheduling-System): the execution component for [action-based robots](https://github.com/Flash3388/FlashLib/wiki/Actions).
-- [`Clock`]((https://github.com/Flash3388/FlashLib/wiki/Robot-Clock): provides timestamp information. Used by other components.
+- [`Clock`](https://github.com/Flash3388/FlashLib/wiki/Robot-Clock): provides timestamp information. Used by other components.
 - [`Logger`](https://github.com/Flash3388/FlashLib/wiki/Logging): the robot log.
 - `ResourceHolder`: an helper class for holding resources used by the robot.
 
