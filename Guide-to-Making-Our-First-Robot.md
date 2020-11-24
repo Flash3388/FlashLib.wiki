@@ -8,6 +8,9 @@ Welcome! In this guide we will be making our first __FlashLib__ robot. We want b
   - [Robot Control](#robot-control)
   - [Setting Up the Robot Class](#setting-up-the-robot-class)
   - [Running Robot from Main](#running-robot-from-main)
+- [Making The Robot](#making-the-robot)
+  - [Robot Subsystems](#robot-subsystems)
+    - [Drive System](#drive-system)
 
 ## Environment
 
