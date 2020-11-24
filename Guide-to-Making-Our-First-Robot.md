@@ -527,7 +527,7 @@ public class Robot implements IterativeRobot {
     private final DriveSystem mDriveSystem;
 
     public Robot(RobotControl robotControl) {
-        mDriveSystem = new DriveSystem(..., ...);
+        mDriveSystem = new DriveSystem(rightMotors, leftMotors);
     }
 }
 ```
