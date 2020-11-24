@@ -532,4 +532,43 @@ public class Robot implements IterativeRobot {
 }
 ```
 
+`rightMotors` and `leftMotors` are the speed controllers for the system. __FlashLib__ recommends the use of a `RobotMap` to store connection information. So we'll create a `RobotMap` class under `robot` package:
+```Java
+package robot;
+
+public class RobotMap {
+
+}
+```
+We'll add constants for each of our motors, as each has a connection. The data type is `IoChannel` from [`flashlib.core.io`](https://github.com/Flash3388/FlashLib/wiki/IO-Control). The creation of those channels depends on the implementation we use, which is _stub_ is our case, thus we will use _stub_ channels:
+```Java
+public class RobotMap {
+    public static final IoChannel DRIVE_RIGHT1 = new IoChannel.Stub();
+    public static final IoChannel DRIVE_RIGHT2 = new IoChannel.Stub();
+    public static final IoChannel DRIVE_LEFT1 = new IoChannel.Stub();
+    public static final IoChannel DRIVE_LEFT2 = new IoChannel.Stub();
+}
+```
+
+We'll use those to create our speed controllers. This depends on the specific speed controller device used for each motor, so for this example we'll use `PwmTalonSrx`, which implements a _PWM_-connected [TalonSRX](https://www.ctr-electronics.com/talon-srx.html). Creating one looks something like this:
+```Java
+RobotControl robotControl = ...
+Pwm pwm = robotControl.newPwm(RobotMap.DRIVE_RIGHT1);
+SpeedController speedController = new PwmTalonSrx(pwm);
+```
+```Java
+    public Robot(RobotControl robotControl) {
+        SpeedController right1 = new PwmTalonSrx(robotControl.newPwm(RobotMap.DRIVE_RIGHT1));
+        SpeedController right2 = new PwmTalonSrx(robotControl.newPwm(RobotMap.DRIVE_RIGHT2));
+        SpeedController rightMotors = new SpeedControllerGroup(right1, right2);
+
+        SpeedController left1 = new PwmTalonSrx(robotControl.newPwm(RobotMap.DRIVE_LEFT1));
+        SpeedController left2 = new PwmTalonSrx(robotControl.newPwm(RobotMap.DRIVE_LEFT2));
+        SpeedController leftMotors = new SpeedControllerGroup(left1, left2);
+
+        mDriveSystem = new DriveSystem(rightMotors, leftMotors);
+    }
+```
+
+
 __TODO: CONTINUE WHEN I GET THE CHANGE__.
