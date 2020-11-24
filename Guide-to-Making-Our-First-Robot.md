@@ -341,3 +341,108 @@ public class Main {
 ```
 
 And with that our `main` is complete.
+
+## Making The Robot
+
+With our project all setup, we can now actually run the code, but we won't do that just yet.
+
+### Robot Subsystems
+
+The next step in our robot are the subsystems. The robot _subsystems_ are different mechanical or electronic components of the robot which have a specific job and are independent from others. Each _subsystem_ can be comprised of a dozen different components which are all working together to achieve a specific (or several) task. 
+
+__FlashLib__ promotes a concept of _System-Oriented Code_, which is described further [here](https://github.com/Flash3388/FlashLib/wiki/Robot-Systems), and you should read it before continuing.
+
+With the understanding on that paradigm in mind, we can start making our _subsystems_. Since we don't have an actual physical robot available, we'll imagine.
+
+#### Drive System
+
+![Drive](https://d2t1xqejof9utc.cloudfront.net/screenshots/pics/6478164315ddc20dbdc4f4c07864fc3a/large.png)
+
+Let's say that the drive system of our robot is as shown in the image. Our job is to implement the _subsystem_ code for it. The system shows in a tank-like drive, which utilizes 4 motors - 2 for each side. It is considered tank-like because each side is operated separately and thus is moved separately. 
+
+We'll start by creating a new package under `robot` called `subsystems`, under which we'll create our subsystem classes. Like before, we'll right click the `robot` package -> New -> Package and add `.subsystems` so that the text box shows `robot.subsystems`.
+
+Now we need to create the class for the _subsystem_. We'll right click the new `subsystems` package -> New -> Class and enter a name - `DriveSystem`.
+```Java
+package robot.subsystems;
+
+public class DriveSystem {
+
+}
+```
+
+For a class to be a _subsystem_ it must extend `Subsystem`, which is what we'll do:
+```Java
+public class DriveSystem extends Subsystem {
+
+}
+```
+
+Next we need to add properties (or instance variables) to the class. According to the _System-Oriented_ design, those will be electronic components that are used to operate the system. In our system we have 4 electric motors, 2 per side connected to a gearbox. Each motor is controlled by some speed controller, so that brings us to 4 speed controllers - 2 for the right side, 2 for the left side:
+```Java
+public class DriveSystem extends Subsystem {
+
+    private final SpeedController mRight1;
+    private final SpeedController mRight2;
+    private final SpeedController mLeft1;
+    private final SpeedController mLeft2;
+}
+```
+
+Since the speed controllers for each side will operate together (`mRight1` + `mRight2`, `mLeft1` + `mLeft2`) we can combine each 2 under a single `SpeedController` variable and create with `SpeedControllerGroup` (we'll how later):
+```Java
+public class DriveSystem extends Subsystem {
+
+    private final SpeedController mRight;
+    private final SpeedController mLeft;
+}
+```
+
+We should receive our properties directly from the constructor, leaving the creation of the components up to the robot class:
+```Java
+public class DriveSystem extends Subsystem {
+
+    private final SpeedController mRight;
+    private final SpeedController mLeft;
+
+    public DriveSystem(SpeedController right, SpeedController left) {
+        mRight = right;
+        mLeft = left;
+    }
+}
+```
+
+With our properties defined an initialized, let's move onward to the methods. In _System-Oriented_ design, the methods represent simple operations that the components are capable of, like set speed, stop, etc. This is exactly what we're going to do. To help us choose the methods to export, in addition to providing some extra functionality; we can use _system_ interfaces from __FlashLib__. These interfaces declare methods which should be provided by _subsystems_ of different types. In our case, the system is a tank-like drive, which is represented by `TankDrive`:
+```Java
+public class DriveSystem extends Subsystem implements TankDrive {
+
+    private final SpeedController mRight;
+    private final SpeedController mLeft;
+
+    public DriveSystem(SpeedController right, SpeedController left) {
+        mRight = right;
+        mLeft = left;
+    }
+
+    @Override
+    public void tankDrive(double right, double left) {
+
+    }
+
+    @Override
+    public void arcadeDrive(double moveValue, double rotateValue) {
+
+    }
+
+    @Override
+    public void stop() {
+
+    }
+}
+```
+We received 3 methods to implement from the interface:
+- `tankDrive` defines a tank-like control, where each side is directed separately. The values receives are _precent VBus_ values for the motors.
+- `arcadeDrive` is a more complicated control for tank-like drives: it emulates an arcade joystick game, where a single joystick, with its Y and X values, is used to move the drive.
+- `stop` is a simple directive to stop the motion of the system, i.e. the motor.
+
+__TODO: CONTINUE WHEN I GET THE CHANGE__.
