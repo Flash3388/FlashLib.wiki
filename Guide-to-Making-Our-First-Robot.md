@@ -14,7 +14,7 @@ Welcome! In this guide we will be making our first __FlashLib__ robot. We want b
 
 ## Environment
 
-We won't be focusing much about the development environment used, since it doesn't matter much. However, we will be showing some images and information about our preferred environment, in order to clarify some stuff that might not be obvious. The environment of our choice is a _gradle_ with a _gradle wrapper_ and using _IntelliJ IDEA_. The _Java_ versioned we will use is _1.8_, which is the minimal supported version by __FlashLib__.
+We won't be focusing much about the development environment used, since it doesn't matter much. However, we will be showing some images and information about our preferred environment, in order to clarify some stuff that might not be obvious. The environment of our choice is a _gradle_ with a _gradle wrapper_ and using _IntelliJ IDEA_. The _Java_ version can be of your choosing, as long as it is compatible with _1.8_ binaries. For the purposes of this guide we'll be using _1.8_, although it should have much (_if any_) affect and thus won't be apperent.
 
 ## Setting Up a Robot Project
 
@@ -24,7 +24,7 @@ We won't be explaining how to setup a _gradle_ project, but rather skip ahead.
 
 ![Initial Project](https://i.imgur.com/4A7IN7R.png)
 
-This should be the look of your _gradle_ project if you're using _gradle_. At the moment it is empty. Let's start by setting up the build script. Open up the `build.gradle` file, which should be empty (if not, clear it).
+This should be the look of your project if you're using _gradle_. At the moment it is empty. Let's start by setting up the build script. Open up the `build.gradle` file, which should be empty (if not, clear it).
 
 We are going to be using the [_application plugin_](https://docs.gradle.org/current/userguide/application_plugin.html) which provides an simple setup for running _Java_ applications. Add a plugins DSL statement to use the plugin:
 ```Groovy
@@ -40,7 +40,7 @@ application {
 }
 ```
 
-Next we need to define __FlashLib__ as a dependency of the project. We will start by defining the project _repositories_ which are were dependencies will be retrieved from, and then add the dependency:
+Next we need to define __FlashLib__ as a dependency of the project. We will start by defining the project _repositories_ which are where dependencies will be retrieved from, and then add the dependency:
 ```Groovy
 repositories {
     mavenCentral()
@@ -103,13 +103,13 @@ public class Main {
 }
 ```
 
-Let's leave this for now, we'll come back to this class and finish it.
+Let's leave it for now, we'll come back to this class and finish it.
 
 ### Robot Control
 
 The `RobotControl` of a robot is responsible for providing different control components, which are necessary in order to operate the robot.
 
-Unfortunately because we don't have a physical robot, it is difficult to fully implement this, since the components can be platform dependent. Because of this, we will be using _stub_ components for parts which depend on the platform used; they can be easily substituted later.
+Unfortunately because we don't have a physical robot, it is difficult to fully implement `RobotControl`, since the components can be platform dependent. Because of this, we will be using _stub_ components for parts which depend on the platform used; they can be easily substituted later.
 
 Create a new class called `MyRobotControl` that implements the `RobotControl` interface:
 ```Java
@@ -258,7 +258,7 @@ public class MyRobotControl implements RobotControl {
 }
 ```
 
-It's not a complex class, but a crucial one. Changing the implementation of components is simple, as all that is needed is to change the instance created in the constructor to the wanted one.
+It's not a complex class, but a crucial one. Changing the implementation of components is simple, as all that is required is to change the instance created in the constructor to the wanted one.
 
 ### Setting Up the Robot Class
 
@@ -273,7 +273,7 @@ public class MyRobot {
 }
 ```
 
-We are going to use the `LoopingRobotBase` which provides an iterative flow based on the _robot mode_. To use this base we will implement the `IterativeRobot` interface `public class MyRobot implements IterativeRobot` and add a single constructor, which receives `RobotControl` and saves it in an instance variable:
+We are going to use the `LoopingRobotBase` which provides an iterative flow based on the _robot mode_. To use this base we will implement the `IterativeRobot` interface - `public class MyRobot implements IterativeRobot` and add a single constructor, which receives `RobotControl` (and possibly saves it in an instance variable, if wanted):
 ```Java
 public class MyRobot implements IterativeRobot {
 
@@ -351,17 +351,17 @@ With our project all setup, we can now actually run the code, but we won't do th
 
 ### Robot Subsystems
 
-The next step in our robot are the subsystems. The robot _subsystems_ are different mechanical or electronic components of the robot which have a specific job and are independent from others. Each _subsystem_ can be comprised of a dozen different components which are all working together to achieve a specific (or several) task. 
+The next step in our robot are the subsystems. The robot _subsystems_ are different mechanical or electronic components of the robot which have a specific job and are independent from others. Each _subsystem_ can be comprised of a dozen different components which are all working together to achieve one task (or several). 
 
 __FlashLib__ promotes a concept of _System-Oriented Code_, which is described further [here](https://github.com/Flash3388/FlashLib/wiki/Robot-Systems), and you should read it before continuing.
 
-With the understanding on that paradigm in mind, we can start making our _subsystems_. Since we don't have an actual physical robot available, we'll imagine.
+With the understanding on that paradigm in mind, we can start making our _subsystems_. Since we don't have an actual physical robot available, we'll make one up.
 
 #### Drive System
 
 ![Drive](https://d2t1xqejof9utc.cloudfront.net/screenshots/pics/6478164315ddc20dbdc4f4c07864fc3a/large.png)
 
-Let's say that the drive system of our robot is as shown in the image. Our job is to implement the _subsystem_ code for it. The system shows in a tank-like drive, which utilizes 4 motors - 2 for each side. It is considered tank-like because each side is operated separately and thus is moved separately. 
+Let's say that the drive system of our robot is as shown in the image. Our job is to implement the _subsystem_ code for it. The system shown is a tank-like drive, which utilizes 4 motors - 2 for each side. It is considered tank-like because each side is operated separately and thus is moved separately. 
 
 We'll start by creating a new package under `robot` called `subsystems`, under which we'll create our subsystem classes. Like before, we'll right click the `robot` package -> New -> Package and add `.subsystems` so that the text box shows `robot.subsystems`.
 
@@ -448,7 +448,7 @@ We received 3 methods to implement from the interface:
 - `arcadeDrive` is a more complicated control for tank-like drives: it emulates an arcade joystick game, where a single joystick, with its Y and X values, is used to move the drive.
 - `stop` is a simple directive to stop the motion of the system, i.e. the motor.
 
-Implementing `tankDrive` and `stop` is quit simple. However, `arcadeDrive` is more challenging, so we'll leave it for later.
+Implementing `tankDrive` and `stop` is quite simple. However, `arcadeDrive` is more challenging, so we'll leave it for later.
 ```Java
     @Override
     public void tankDrive(double right, double left) {
@@ -523,7 +523,7 @@ public class DriveSystem extends Subsystem implements TankDrive {
 }
 ```
 
-Now that the class is finished, we can use it in the robot class. _Subsystem_ classes should only have one instance, we will be used throughout the code. They should be initialized in the _robot init_ phase. Assuming we are using a `LoopingRobotBase` and implementing `IterativeRobot`:
+Now that the class is finished, we can use it in the robot class. _Subsystem_ classes should only have one instance, which will be used throughout the code. They should be initialized in the _robot init_ phase. Assuming we are using a `LoopingRobotBase` and implementing `IterativeRobot`:
 ```Java
 public class Robot implements IterativeRobot {
 
