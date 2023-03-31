@@ -5,6 +5,7 @@
   - [HID Control](https://github.com/Flash3388/FlashLib/wiki/HID-Control)
   - [IO Control](https://github.com/Flash3388/FlashLib/wiki/IO-Control)
   - [Clock and Time](https://github.com/Flash3388/FlashLib/wiki/Robot-Clock)
+  - [OBSR](https://github.com/Flash3388/FlashLib/wiki/OBSR)
 - __Scheduling__
   - [Introduction to Scheduling](https://github.com/Flash3388/FlashLib/wiki/Scheduling-System)
   - [Robot Systems](https://github.com/Flash3388/FlashLib/wiki/Robot-Systems)
