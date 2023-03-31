@@ -1,0 +1,5 @@
+__OBject StoRage__ (or _OBSR_) is a distributed, hierarchical, object storage. Each _Object_ (i.e. `StoredObject`) is a data structure, composed of typed fields called _Entries_ (i.e. `StoredEntry`) and child _Objects_. The _Object Storage_ is composed of a root _Object_. The rest of the _Objects_ are children of the root _Object_.
+
+_OBSR_ connected processes, called nodes, each hold a copy of the stored data, and report to each other on any changes. One node is the _primary_ node, i.e. it serves as both a storage (like the other nodes) and a broker, for distributing information on changes between all the nodes. Non-_primary_ nodes are referred to as _secondary_ nodes.
+
+The _OBSR_ protocol is based on _FlashLib_'s messaging protocol based on TCP. The _primary_ node is basically the server and secondary nodes are clients.
