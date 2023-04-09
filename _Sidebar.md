@@ -12,7 +12,6 @@
   - [Robot Systems](https://github.com/Flash3388/FlashLib/wiki/Robot-Systems)
   - [Robot Actions](https://github.com/Flash3388/FlashLib/wiki/Actions)
 - [Performing Vision](https://github.com/Flash3388/FlashLib/wiki/Performing-Vision)
-- [Logging in FlashLib](https://github.com/Flash3388/FlashLib/wiki/Logging)
 - [Working with Time](https://github.com/Flash3388/FlashLib/wiki/Time-API)
 
 ### Robot Development:
