@@ -132,79 +132,30 @@ Like any _Java_ program, our code requires a `main` method to serve as the codes
 ```Java
 public class Main {
     public static void main(String[] args) {
-        Logger logger = new LoggerBuilder()
-                .build();
-
-        RobotMain.start(Robot::new, logger);
+        RobotMain.start((instanceId, resourceHolder)-> {
+            RobotControl robotControl = new GenericRobotControl(instanceId, resourceHolder,
+                    GenericRobotControl.Configuration.controlStubs());
+            RobotBase robotBase = new LoopingRobotBase(UserRobot::new);
+            return new RobotImplementation(robotControl, robotBase);
+        });
     }
 }
 ```
-Notice that we provide a creation method to the `RobotMain` for creating out `Robot` class, and we also create a `Logger` for [logging information](https://github.com/Flash3388/FlashLib/wiki/Logging). Make sure to define your logger depending on the logging functionality you desire.
+Notice that we provide a creation method to the `RobotMain` for creating out `Robot` class. It will be created after initialization of the framework has completed.
 
 The robot project is now ready.
 
-### Robot Dependencies 
-Each robot is represented with several _dependencies_. These objects are used for several core operations with the robot. Basically, they serve as input sources and output destinations, or as operation performers.
+### Robot Components 
+Each robot is represented with several _components_. These objects are used for several core operations with the robot. Basically, they serve as input sources and output destinations, or as operation performers. `GenericRobotControl` is an implementation of `RobotControl`, which is a simple container for those components.
 
-The following are dependencies:
+Some of the components include:
 - `HidInterface`: provides information about HIDs. Can be accessed by `getHidInterface`.
 - `RobotModeSupplier`: provides the current robot operation mode. Can be accessed via `getModeSupplier`.
 - `Clock`: provides the clock for the robot, to use for timing. Can be accessed via `getClock`.
 - `Logger`: provides the logging platform for the robot. Can be accessed via `getLogger`.
 - `Scheduler`: provides the `Scheduler` for the robot. Can be accessed via `getScheduler`.
 
-Generally, only the `Logger` has an implementation, which is provided by the robot main. The rest must be manually defined by the user in the robot main class. This is done by implementing the access methods of the respective dependencies, and initializing them in `robotInit`, or the constructor. Those dependencies should be implemented first, before anything else.
-
-For example:
-```Java
-public class Robot extends IterativeRobot {
-
-   private HidInterface mHidInterface;
-   private RobotModeSupplier mRobotModeSupplier;
-   private Scheduler mScheduler;
-   private Clock mClock;
-
-   @Override
-   protected void robotInit() {
-       mHidInterface = new EmptyHidInterface();
-       mRobotModeSupplier = new StaticRobotModeSupplier(RobotMode.DISABLED);
-       mScheduler = RobotFactory.newDefaultScheduler(getLogger());
-       mClock = new SystemNanoClock();
-
-       // initialize systems
-   }
-   
-   @Override
-   public RobotModeSupplier getModeSupplier() {
-       return mRobotModeSupplier;
-   }
-
-   @Override
-   public HidInterface getHidInterface() {
-       return mHidInterface;
-   }
-
-   @Override
-   public Scheduler getScheduler() {
-       return mScheduler;
-   }
-
-   @Override
-   public Clock getClock() {
-      return mClock;
-   }
-
-   // rest of the class
-}
-```
-
-The dependencies implementations used are provided by __FlashLib__, and are:
-- `EmptyHidInterface`: a stub implementation which acts as if no HID is connected.
-- `StaticRobotModeSupplier`: a stub implementation which acts as if the robot is only at one mode
-- `RobotFactory.newDefaultFactory(logger)`: a new fully-functioning `Scheduler` which logs information into the given logger.
-- `SystemNanoClock`: a fully functioning clock based on _Java_'s `System.nanoTime()`.
-
-This is just an example of how to provide the dependencies, but there are many other options, such as implementing a robot base that provides those and extending it for the robot, and many more. Be sure to initialize those before any usage.
+Most of these components depend on the platform used and more. So their implementation may differ. Moreover, some may need custom implementations, depending on the kind of robot and its specs.
 
 ### Initializing Robot
 With the base ready to implement, we now need to initialize different robot systems. This may differ between robots a lot, depending on the structures and systems in the robot. 
